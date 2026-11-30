@@ -1,4 +1,4 @@
-/* cocofhu home — tiny vanilla JS, no deps */
+/* cocofhu home · cloud desktop — tiny vanilla JS, no deps */
 (function () {
   'use strict';
   var INK = '#3b2f4a';
@@ -7,19 +7,22 @@
   if (reduce) doc.classList.add('rm');
 
   /* ---------- ghost-cat SVG factory (6 variants) ---------- */
-  var BODY_POINTY = 'M58 160 L58 92 L66 58 L84 76 Q100 70 116 76 L134 58 L142 92 L142 160 Q131 150 121 162 Q110 150 100 162 Q90 150 79 162 Q69 150 58 160Z';
-  var BODY_ROUND = 'M58 160 L58 92 Q54 74 62 62 Q72 50 82 74 Q100 68 118 74 Q128 50 138 62 Q146 74 142 92 L142 160 Q131 150 121 162 Q110 150 100 162 Q90 150 79 162 Q69 150 58 160Z';
-  var BODY_WIDE = 'M54 162 Q50 120 58 92 L64 54 L86 74 Q100 70 114 74 L136 54 L142 92 Q150 120 146 162 Q132 146 118 164 Q100 146 82 164 Q68 146 54 162Z';
+  // ghost-cat outline synced with Grasp brand mark (curved ears, soft scalloped hem)
+  var HEM = ' C139.5 165.5 132.5 165.5 130 160 C127.5 155.5 120.5 155.5 118 160 C115.5 165.5 108.5 165.5 106 160 C103.5 155.5 96.5 155.5 94 160 C91.5 165.5 84.5 165.5 82 160 C79.5 155.5 72.5 155.5 70 160 C67.5 165.5 60.5 165.5 58 160Z';
+  var BODY_POINTY = 'M58 160 C55 136 55 108 59 90 C60 80 62 69 64 61 Q66 55 70 59 L84 74 Q100 68 116 74 L130 59 Q134 55 136 61 C138 69 140 80 141 90 C145 108 145 136 142 160' + HEM;
+  var BODY_ROUND = 'M58 160 C55 136 55 108 59 90 Q54 74 62 62 Q72 50 82 74 Q100 68 118 74 Q128 50 138 62 Q146 74 141 90 C145 108 145 136 142 160' + HEM;
+  var BODY_WIDE = 'M58 160 C53 136 53 110 58 92 C60 78 62 64 64 57 Q65 52 69 55 L86 74 Q100 70 114 74 L131 55 Q135 52 136 57 C138 64 140 78 142 92 C147 110 147 136 142 160' + HEM;
   var S = 'class="k" ';
   var star = function (x, y, c, cls) {
     return '<path class="c-star ' + (cls || '') + '" transform="translate(' + x + ',' + y + ')" d="M0 -9 l3 7 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1z" fill="' + c + '" stroke="' + INK + '" stroke-width="3"/>';
   };
   var blush = '<g class="c-blush"><circle cx="74" cy="126" r="6" fill="#ff9db5" opacity=".85"/><circle cx="126" cy="126" r="6" fill="#ff9db5" opacity=".85"/></g>';
   var mouthW = '<path ' + S + 'd="M92 124 Q96 130 100 124 Q104 130 108 124" fill="none"/>';
-  var mouthO = '<ellipse ' + S + 'cx="100" cy="128" rx="5" ry="6" fill="#ff7a93"/>';
+  var mouthO = '<ellipse ' + S + 'cx="100" cy="127" rx="5" ry="6.5" fill="#fff"/>';
   var eyesDot = '<g class="c-eyes"><g class="c-eye"><ellipse cx="84" cy="110" rx="6" ry="8" fill="' + INK + '"/></g><g class="c-eye"><ellipse cx="116" cy="110" rx="6" ry="8" fill="' + INK + '"/></g></g>';
   var eyesBig = '<g class="c-eyes"><g class="c-eye"><circle cx="84" cy="110" r="9" fill="' + INK + '"/><circle cx="87" cy="106" r="3" fill="#fff"/></g><g class="c-eye"><circle cx="116" cy="110" r="9" fill="' + INK + '"/><circle cx="119" cy="106" r="3" fill="#fff"/></g></g>';
-  var tail = '<path class="k c-tail" d="M140 140 Q172 132 166 104" fill="none"/>';
+  var TAIL = 'M139 150 C155 151 165 140 165 123 C165 115 162 109 158 106';
+  var tail = '<g class="c-tail"><path d="' + TAIL + '" fill="none" stroke="#fffdf9" stroke-width="9" stroke-linecap="round"/><path class="k" d="' + TAIL + '" fill="none"/></g>';
 
   var V = {
     yume: { body: BODY_POINTY, fill: '#e9e3ff', face: eyesDot + mouthW, extra: '', fx: star(30, 50, '#ffd36e', 's1') + star(168, 42, '#9fe3ff', 's2') + star(172, 128, '#ff9db5', 's3') },
@@ -48,7 +51,7 @@
       face: '<path class="k c-mask" fill-rule="evenodd" fill="#2e2440" d="M58 100 Q66 92 84 96 Q100 101 116 96 Q134 92 142 100 L153 91 Q151 113 136 119 Q118 124 100 116 Q82 124 64 119 Q49 113 47 91 Z M74 109 a10 8.5 0 1 0 20 0 a10 8.5 0 1 0 -20 0 Z M106 109 a10 8.5 0 1 0 20 0 a10 8.5 0 1 0 -20 0 Z"/>' +
         '<g class="c-eyes"><g class="c-eye"><ellipse cx="84" cy="110" rx="4.5" ry="6" fill="' + INK + '"/><circle cx="86" cy="107" r="1.7" fill="#fff"/></g><g class="c-eye"><ellipse cx="116" cy="110" rx="4.5" ry="6" fill="' + INK + '"/><circle cx="118" cy="107" r="1.7" fill="#fff"/></g></g>' +
         '<path ' + S + 'd="M93 129 Q101 135 109 127" fill="none"/>',
-      extra: '<path class="k" fill="#2e2440" d="M59 136 Q78 142 91 140 L100 155 L109 140 Q122 142 141 136 L142 160 Q131 150 121 162 Q110 150 100 162 Q90 150 79 162 Q69 150 58 160 Z"/>' +
+      extra: '<path class="k" fill="#2e2440" d="M59 136 Q78 142 91 140 L100 155 L109 140 Q122 142 141 136 L142 160 C139.5 165.5 132.5 165.5 130 160 C127.5 155.5 120.5 155.5 118 160 C115.5 165.5 108.5 165.5 106 160 C103.5 155.5 96.5 155.5 94 160 C91.5 165.5 84.5 165.5 82 160 C79.5 155.5 72.5 155.5 70 160 C67.5 165.5 60.5 165.5 58 160Z"/>' +
         '<path class="k" stroke-width="3" fill="#ff6f91" d="M100 142 l-10 -6 0 12z M100 142 l10 -6 0 12z"/><circle cx="100" cy="142" r="2.6" fill="#ff6f91" stroke="' + INK + '" stroke-width="2.5"/>' +
         '<g class="c-hat"><rect class="k" x="86" y="45" width="28" height="25" rx="3" fill="#2e2440"/><rect x="88" y="59" width="24" height="5" fill="#ff6f91"/><rect class="k" x="76" y="67" width="48" height="7" rx="3.5" fill="#2e2440"/></g>' +
         '<g class="c-card"><rect class="k" stroke-width="3" x="22" y="100" width="24" height="32" rx="2" fill="#fff"/><path d="M27 108 h14 M27 114 h10 M27 120 h12" stroke="#ff6f91" stroke-width="2.5" stroke-linecap="round"/></g>' +
@@ -60,7 +63,7 @@
   // 猫跑跑 (Han Li cultivator cat, original drawing): hair bun + wooden pin, dark ink daoist robe with crossed collar, gourd, rides a flying sword
   V.hanli = { body: BODY_ROUND, fill: '#fffaf4',
     face: '<path d="M76 98 L91 102 M124 98 L109 102" stroke="' + INK + '" stroke-width="3.5" stroke-linecap="round"/>' + eyesDot + '<path ' + S + 'd="M94 126 Q100 123 106 126" fill="none"/>',
-    extra: '<path class="k" d="M58 128 Q100 120 142 128 L142 160 Q131 150 121 162 Q110 150 100 162 Q90 150 79 162 Q69 150 58 160Z" fill="#2e3347"/>' +
+    extra: '<path class="k" d="M58 128 Q100 120 142 128 L142 160 C139.5 165.5 132.5 165.5 130 160 C127.5 155.5 120.5 155.5 118 160 C115.5 165.5 108.5 165.5 106 160 C103.5 155.5 96.5 155.5 94 160 C91.5 165.5 84.5 165.5 82 160 C79.5 155.5 72.5 155.5 70 160 C67.5 165.5 60.5 165.5 58 160Z" fill="#2e3347"/>' +
       '<path class="k" stroke-width="3" d="M80 124 L100 150 L120 124" fill="#fffdf9"/><path d="M100 150 L100 160" stroke="' + INK + '" stroke-width="3"/>' +
       '<path class="k" stroke-width="3" d="M66 140 h68" fill="none" stroke="#6b7390" stroke-dasharray="0"/>' +
       '<circle class="k" cx="100" cy="58" r="13" fill="#3b2f4a"/><path class="k" stroke-width="3" d="M76 60 L126 50" stroke="#c9a56b" fill="none"/><circle cx="76" cy="60" r="3.5" fill="#c9a56b" stroke="' + INK + '" stroke-width="2.5"/>' +
@@ -83,523 +86,665 @@
     el.innerHTML = catSVG(el.getAttribute('data-cat'), el.hasAttribute('data-mini'));
   });
 
-  /* ---------- i18n (zh / en) ---------- */
-  function mk(label, tip) {
-    return '<button type="button" class="mark">' + label + '<span class="bubble" role="tooltip">' + tip + '</span></button>';
-  }
+
+  /* ---------- i18n ---------- */
   var EN = {
-    title: 'cocofhu — my little corner of the web',
-    desc: "cocofhu's homepage. Born in '99, INTP, backend engineer. Genius programmer by day, Phantom Thieves of Hearts by night.",
-    skip: 'Skip to content',
-    logoAria: 'cocofhu home',
-    navAria: 'Page navigation',
-    navRecent: 'Lately',
-    navAbout: 'About',
-    kicker: '<span class="spark">✦</span> HELLO · WELCOME TO MY CORNER',
-    intro: "Hey there, I'm cocofhu.<br>" +
-      "<strong>Born in '99</strong>, <strong>INTP</strong>, <strong>backend engineer</strong>. These days I'm building " +
-      mk('SkillHub', 'An AI Skills community for users in China') +
-      ', and I&rsquo;m also tinkering with ' +
-      mk('AI Harness', 'Workflows that help people and agents work together better') +
-      ' — I want to make fun, actually useful things that help people, and keep getting better along the way.',
-    catAria: 'Poke the little ghost cat',
-    hint: 'TAP ME · GIVE IT A POKE',
-    slogan: 'Genius programmer by day, Phantom Thieves of Hearts by night',
-    sloganDay: 'Genius programmer by day,',
-    tag1: 'DISTRIBUTED SYSTEMS',
-    tag2: 'STORAGE',
-    tag3: 'INFRA',
-    tags: 'DISTRIBUTED SYSTEMS · STORAGE · INFRA',
-    footSmall: '© 2026 cocofhu · DISTRIBUTED SYSTEMS · STORAGE · INFRA',
-    sloganNight: 'Phantom Thieves of Hearts by night',
-    sloganBig: 'Phantom Thieves',
-    thiefAria: 'Phantom thief cat: tap for a calling card',
-    thiefKicker: 'CALLING CARD',
-    thiefMsg: 'The Phantom Gamer was here',
-    thiefSign: '— Phantom Cat',
-    thiefHint: 'open →',
-    ccClose: 'Close',
-    cc: { title: 'CALLING CARD', lines: ["To whoever's reading:", 'Genius programmer by day, Phantom Thieves of Hearts by night.', ["Tonight, I'll ", ['steal'], ' a little of your ', ['time'], '.']], sign: '— Phantom Cat, cocofhu' },
-    scrollAria: 'Scroll down',
-    chRecent: 'Lately',
-    chAbout: 'About',
-    ledeRecent: "Here's what I've been up to",
-    ledeAbout: 'Made it down here? Say hi',
-    c1t: 'Learning computer graphics',
-    c1p: "Picking up some " + mk('graphics', "Working through GAMES101 (Intro to Modern Computer Graphics) by Lingqi Yan") +
-      ' and ' + mk('the basics', "Right now I can't even describe what I want. I'd like to at least understand the menus in modeling apps") +
-      ', so I can get AI to help me with ' + mk('3D modeling', 'GPT-6 is supposedly amazing at 2D art. For real?') + '.',
-    c2t: '<a href="https://cocofhu.com" target="_blank" rel="noopener">Designing a blog homepage</a>',
-    c2p: "Yep, this one. " + mk('Pretty cool, right?', 'Took me a lot of time. The effects in the middle lean heavily on vision models') +
-      " It's hosted on " + mk('GitHub', 'GitHub Pages, to be precise') + " for free. I've also built a " +
-      mk('desktop app', "Works on Mac and Windows, but it's a bit chunky. Still figuring out how to slim it down") +
-      ' so I can edit the site right from there.',
-    welcome: 'Welcome!',
-    c3t: 'AI hardware',
-    c3p: "Lately it feels like I've kind of hit the ceiling with software, so I want to try building some AI hardware: a " + mk('robot arm', 'Might be too hard') + ' and a ' + mk('desk robot', 'Tells me walkthrough tips while I game') + ". Not sure if AI can spark some ideas for me in embedded.",
-    c4t: 'Anime &amp; games',
-    c4p: 'Just beat the ' + mk('Xenoblade Chronicles 2', "I'm a pro!") + ' remaster, and now I&rsquo;m waiting for the ' +
-      mk('Xenoblade Chronicles 3', "Bought it at launch but never got into it. Finishing it this time for sure") +
-      ' one. Also watching some ' + mk('anime', 'Mushoku Tensei, Though I Am an Inept Villainess') + '.',
-    c5t: 'Writing something, as a human',
-    c5p: mk('Write something', "I used to blog back in school. Haven't in ages") + ' and post it on a few blogging sites.',
-    mystery: 'Just sitting there writing code? Sounds so boring.',
-    kqTag: mk('125x leverage, all in', 'Go watch FX Fighter Kurumi-chan (FX戦士くるみちゃん)'),
-    mysteryBy: '— Kurumi Cat',
-    graspSub: 'A visual workflow for multiple coding agents · open source',
-    buddyAria: 'Back to top',
-    lines: ['Hi there~', "I'm cocofhu's little ghost", 'Heading out on a heist tonight~', 'Poke me again?', 'Working on SkillHub~', 'Whoosh—'],
-    tf: ['Back to me~ Working on SkillHub!', 'coco, Phantom Thief!', 'All in! All in!', "Even if I burn my blood essence, I will survive. I won't die here!", 'Transform! Night-sky Cat', 'Transform! Sakura Cat', 'Transform! Soda Cat', 'Transform! Sleepy Cat'],
-    sections: { recent: "What I'm up to~", about: 'Say hi!' },
-    langAria: 'Switch language / 切换语言'
+    title: 'cocofhu (Feng Hu) — backend engineer · AI agent platforms',
+    desc: 'Feng Hu (cocofhu): backend engineer with 5 years at Tencent, building AI agent platforms and cloud infrastructure for coding agents.',
+    skip: 'Skip to content', homeAria: 'cocofhu home', menuAria: 'Windows', desktopAria: 'Desktop', dockAria: 'Dock',
+    mAbout: 'About', mWork: 'Work', mNotes: 'Lately', mCv: 'Résumé', online: 'Open to work',
+    seekAria: 'Open to new opportunities', seekPill: 'Open to work', seekRole: 'AI backend · Agent platforms', seekCta: "Let's talk →",
+    seekCaps: { learn: 'Learning · GAMES101, plus agent evals', think: 'Thinking · where to next?', seek: 'Looking · AI backend / agent platform roles' },
+    iCv: 'resume.pdf', iWork: 'Work', iNotes: 'Notes', iTerm: 'Terminal', iCard: 'calling-card.txt', iMail: 'Email',
+    kicker: "HELLO · I'M FENG HU",
+    headline: 'Making complex systems<br><em>reliable &amp; pleasant</em>',
+    intro: "Backend engineer, 5 years at Tencent. INTP. These days I build <b>AI agent platforms</b>: search and evaluation for SkillHub, and I lead open-source operations for Tencent's LoopForge. On the side I write <b>Grasp</b>, self-hosted cloud infrastructure for coding agents.",
+    ctaCv: 'Open résumé →', ctaMail: '✉ Email me',
+    termAria: 'Terminal input', termPh: 'try typing help',
+    themeAria: 'Toggle dark / light',
+    tWork: 'Work — 3 items',
+    p1r: 'Core backend · Tencent', p1: 'An AI Skills community for users in China. I own search, evaluation and alerting: defined the five-dimension TRACE rubric and a two-layer E2B sandbox, with 5 agents evaluating each skill in parallel.',
+    p1n1: 'faster evals', p1n2v: '130k+', p1n2: 'skills',
+    p2r: 'Open-source lead · Tencent', p2: "Tencent's open-source AI Native dev platform. I lead its open-source operations, doing about 90% of the promotion and live talks, and I'm a top-3 code contributor.",
+    p3r: 'Solo author · open source', p3: 'Self-hosted cloud infrastructure for coding agents: every agent gets a cloud workspace to code and test in, and you can take over any time from a cloud desktop or your local IDE. This desktop is drawn after it.',
+    p3n2: 'releases / 4 months',
+    tNotes: 'Notes — lately',
+    n1t: 'Learning computer graphics', n1: 'Working through GAMES101 so AI can help me with 3D modeling. Step one: understand the menus.',
+    n2t: 'Building this desktop', n2: 'Hosted for free on GitHub Pages, plus a Mac / Windows app to edit it directly.',
+    n3t: 'AI hardware', n3: 'Software feels maxed out, so: a robot arm, and a desk robot that gives me game tips.',
+    n4t: 'Anime &amp; games', n4: 'Beat the Xenoblade 2 remaster, waiting for 3. Watching Mushoku Tensei and Though I Am an Inept Villainess.',
+    n5t: 'Writing, as a human', n5: 'I blogged back in school. Time to start again.',
+    tCv: 'resume.pdf — Preview', cvHint: '2 pages · A4', cvOpen: 'Open in new tab ↗',
+    tCard: 'calling-card.txt', cardKicker: '【CALLING】 【CARD】',
+    cardText: "To whoever's reading:<br>the Phantom Cat has gathered 5 years of backend experience and a kit of open-source gear,<br>and is now looking for a new 【hideout】 and like-minded 【allies】.<br>If your team is building truly cool AI, why not form a 【Confidant】 bond?",
+    cardSign: '— Phantom Cat, cocofhu', envTo: 'TO: whoever is reading', sealHint: 'Break the seal to open', sealAria: 'Open the calling card', cardAgain: '↺ Open it again',
+    st1: 'SkillHub evals<br>5 agents in parallel', st2: "Lead open-source ops<br>for Tencent's LoopForge", st3: 'Grasp, solo author<br>48 releases in 4 months', st4v: '7', st4: 'patents<br>agents · big data · DNS',
+    petAria: 'Poke the desktop cat',
+    greet: 'Hi there~ try dragging a window',
+    greetM: 'Hi there~ poke me to transform',
+    lines: ["I'm cocofhu's little ghost", 'Heist tonight~', 'Poke me again?', 'Working on Grasp~', 'Drag the sticky notes too', 'Type sudo hire-me in the terminal'],
+    tf: { yume: 'Back to me~ working on Grasp!', yozora: 'Transform! Night-sky Cat', sakura: 'Transform! Sakura Cat', soda: 'Transform! Soda Cat', nemu: 'Transform! Sleepy Cat', kaito: 'coco, Phantom Thief!', hanli: "Even if I burn my blood essence, I won't die here!", kurumi: 'All in! All in!' }
   };
   var ZH = {
-    title: document.title,
-    desc: (document.querySelector('meta[name="description"]') || {}).content || '',
-    lines: ['你好呀~', '我是 cocofhu 的小幽灵', '今晚也要出动哦', '再戳一下？', '在做 SkillHub 哦', '咻——'],
-    tf: ['变回来啦~ 在做 SkillHub 哦', 'coco 卡酷一', '梭哈 梭哈', '燃烧精血也要活下来，怎能命丧于此！', '变身！夜空猫', '变身！樱花猫', '变身！汽水猫', '变身！困困猫'],
-    sections: { recent: '最近在做~', about: '打个招呼！' },
-    langAria: '切换语言 / Switch language'
+    seekCaps: { learn: '学习中 · 啃 GAMES101，顺便研究 Agent 评测', think: '思考中 · 下一站去哪儿？', seek: '看机会中 · AI 应用后端 / Agent 平台方向' },
+    greet: '你好呀~ 拖动窗口试试',
+    greetM: '你好呀~ 戳我变身',
+    lines: ['我是 cocofhu 的小幽灵', '今晚也要出动哦', '再戳一下？', '在做 Grasp 哦', '便利贴也能拖', '去终端里输入 sudo hire-me'],
+    tf: { yume: '变回来啦~ 在做 Grasp 哦', yozora: '变身！夜空猫', sakura: '变身！樱花猫', soda: '变身！汽水猫', nemu: '变身！困困猫', kaito: 'coco 卡酷一', hanli: '燃烧精血也要活下来，怎能命丧于此！', kurumi: '梭哈 梭哈' }
   };
   var i18nEls = document.querySelectorAll('[data-i18n]');
   var i18nAttrEls = document.querySelectorAll('[data-i18n-attr]');
-  var chapters = document.querySelectorAll('[data-chapter]');
+  ZH.title = document.title;
+  ZH.desc = (document.querySelector('meta[name="description"]') || {}).content || '';
   Array.prototype.forEach.call(i18nEls, function (el) { ZH[el.getAttribute('data-i18n')] = el.innerHTML; });
   Array.prototype.forEach.call(i18nAttrEls, function (el) {
-    el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
-      var kv = pair.split(':'); ZH[kv[1]] = el.getAttribute(kv[0]);
-    });
+    el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) { var kv = pair.split(':'); ZH[kv[1]] = el.getAttribute(kv[0]); });
   });
-  Array.prototype.forEach.call(chapters, function (h) { ZH[h.getAttribute('data-chapter')] = h.textContent.trim(); });
-  ZH.slogan = ZH.slogan || '白天是天才程序员 · 晚上是偷心怪盗团';
-  ZH.sloganDay = '白天是天才程序员 ·';
-  ZH.sloganNight = '晚上是偷心怪盗团';
-  ZH.sloganBig = '偷心怪盗团';
-  ZH.tags = '分布式系统 · 存储 · 基础设施';
-  ZH.cc = { title: '预告信', lines: ['致来访的你：', '白天是天才程序员，晚上是偷心怪盗团。', ['今晚，我将', ['偷走'], '你的一点点', ['时间'], '。']], sign: '—— 怪盗猫 cocofhu' };
-
-  function fillTape(el, text, n) {
-    var s = '';
-    for (var i = 0; i < n; i++) s += '<span>' + text + '</span><em>✦</em>';
-    el.innerHTML = '<div class="tape-run">' + s + '</div><div class="tape-run">' + s + '</div>';
-  }
-  // P5-style calling-card tape: calm "day" half + ransom-note "night" half
-  function rnd(n) { var x = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
-  // opt: { mono: calm cream/ink boxes, big: scale factor, calm: 0..1 jitter amount }
-  function ransom(text, seed, opt) {
-    opt = opt || {};
-    var prev = -1, k = 0, calm = opt.calm == null ? 1 : opt.calm, big = opt.big || 1;
-    return text.split('').map(function (ch) {
-      if (ch === ' ') return '<i class="rn-sp"></i>';
-      if (/[·,，.。]/.test(ch)) return '<i class="rn-p">' + ch + '</i>';
-      var n = seed + (k++) * 7, v = Math.floor(rnd(n) * 7);
-      if (v === prev) v = (v + 1 + Math.floor(rnd(n + 3) * 6)) % 7;
-      prev = v;
-      var cls = 'rn rn' + v + (opt.mono ? ' rn-m' + (rnd(n + 5) < 0.4 ? ' rn-mi' : '') : '') + (big > 1 ? ' rn-big' : '');
-      return '<i class="' + cls + '" style="--r:' + ((rnd(n + 1) - 0.5) * 16 * calm).toFixed(1) + 'deg;--s:' + ((0.86 + rnd(n + 2) * 0.34 * calm) * big).toFixed(2) +
-        ';--y:' + ((rnd(n + 4) - 0.5) * 7 * calm).toFixed(1) + 'px">' + ch + '</i>';
-    }).join('');
-  }
-  function nightHTML(T, seed) {
-    var t = T.sloganNight, b = T.sloganBig || '', at = b ? t.indexOf(b) : -1;
-    if (at < 0) return ransom(t, seed);
-    return ransom(t.slice(0, at), seed) + ransom(b, seed + 301, { big: 1.28 }) + ransom(t.slice(at + b.length), seed + 607);
-  }
-  function fillP5(el, T, n) {
-    var s = '';
-    for (var i = 0; i < n; i++) {
-      s += '<span class="p5-day">' + ransom(T.sloganDay, 900 + i * 41, { mono: true, calm: 0.45 }) + '</span><span class="p5-night">' + nightHTML(T, i * 53) + '</span><em class="p5-star">★</em>';
-    }
-    el.innerHTML = '<div class="tape-run">' + s + '</div><div class="tape-run">' + s + '</div>';
-  }
-  var tracks = document.querySelectorAll('.tape-track');
-  function renderTapes(T) {
-    // repeat counts keep one run wider than the widest tape (~110% of a 2560px screen)
-    if (tracks[0]) fillP5(tracks[0], T, lang === 'en' ? 3 : 6);
-    if (tracks[1]) fillTape(tracks[1], T.tags, lang === 'en' ? 6 : 10);
-  }
-  function renderChapters(T) {
-    Array.prototype.forEach.call(chapters, function (h) {
-      var t = T[h.getAttribute('data-chapter')] || '';
-      h.setAttribute('aria-label', t);
-      h.innerHTML = t.split('').map(function (ch, i) {
-        return '<span class="cbox" aria-hidden="true" style="--i:' + i + '"><span>' + ch + '</span></span>';
-      }).join('');
-      h.classList.add('reveal');
-    });
-  }
-
   var LS_KEY = 'cocofhu-lang';
   function pickLang() {
     var q = /[?&]lang=(en|zh)\b/i.exec(location.search);
     if (q) return q[1].toLowerCase();
     try { var s = localStorage.getItem(LS_KEY); if (s === 'en' || s === 'zh') return s; } catch (e) {}
-    var nl = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-    return /^zh/i.test(nl) ? 'zh' : 'en';
+    return /^zh/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'zh' : 'en';
   }
   var lang = pickLang();
+  function T() { return lang === 'en' ? EN : ZH; }
   var langBtn = document.getElementById('langBtn');
-  var onLangChange = [];
   function setLang(l) {
     lang = l;
-    var T = l === 'en' ? EN : ZH;
+    var D = T();
     doc.lang = l === 'en' ? 'en' : 'zh-CN';
     doc.setAttribute('data-lang', l);
-    document.title = T.title;
-    var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', T.desc);
-    Array.prototype.forEach.call(i18nEls, function (el) {
-      var v = T[el.getAttribute('data-i18n')]; if (v != null) el.innerHTML = v;
-    });
+    document.title = D.title;
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', D.desc);
+    Array.prototype.forEach.call(i18nEls, function (el) { var v = D[el.getAttribute('data-i18n')]; if (v != null) el.innerHTML = v; });
     Array.prototype.forEach.call(i18nAttrEls, function (el) {
-      el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
-        var kv = pair.split(':'); if (T[kv[1]] != null) el.setAttribute(kv[0], T[kv[1]]);
-      });
+      el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) { var kv = pair.split(':'); if (D[kv[1]] != null) el.setAttribute(kv[0], D[kv[1]]); });
     });
-    renderChapters(T);
-    renderTapes(T);
-    if (langBtn) {
-      langBtn.setAttribute('aria-label', T.langAria);
-      Array.prototype.forEach.call(langBtn.querySelectorAll('[data-l]'), function (s) {
-        s.classList.toggle('on', s.getAttribute('data-l') === l);
-      });
-    }
-    onLangChange.forEach(function (fn) { fn(T); });
+    Array.prototype.forEach.call(langBtn.querySelectorAll('[data-l]'), function (s) { s.classList.toggle('on', s.getAttribute('data-l') === l); });
+    if (typeof syncFrame === 'function') syncFrame();
+    ransom();
+    if (seekCap && seekCap.textContent) seekCap.textContent = T().seekCaps[seekPhase];
   }
-  function tr() { return lang === 'en' ? EN : ZH; }
   setLang(lang);
-  if (langBtn) langBtn.addEventListener('click', function (e) {
-    e.stopPropagation();
+  langBtn.addEventListener('click', function () {
     var next = lang === 'en' ? 'zh' : 'en';
-    try { localStorage.setItem(LS_KEY, next); } catch (er) {}
+    try { localStorage.setItem(LS_KEY, next); } catch (e) {}
     setLang(next);
-    // chapters are re-rendered; make them visible again if already scrolled past
-    Array.prototype.forEach.call(chapters, function (h) {
-      if (h.getBoundingClientRect().top < window.innerHeight) h.classList.add('in');
+  });
+
+  /* ---------- calling card: 【…】 becomes P5 ransom-note letters; the seal opens the envelope ---------- */
+  function ransom() {
+    Array.prototype.forEach.call(document.querySelectorAll('.p5 [data-i18n]'), function (el) {
+      if (el.innerHTML.indexOf('【') < 0) return;
+      var n = 0;
+      el.innerHTML = el.innerHTML.replace(/【([^】]+)】/g, function (_, w) {
+        return '<span class="rn">' + Array.prototype.map.call(w, function (ch) {
+          n++;
+          return '<i class="rn' + (n % 4) + '" style="--r:' + (((n * 37) % 13) - 6) + 'deg">' + ch + '</i>';
+        }).join('') + '</span>';
+      });
+    });
+  }
+  ransom();
+  var p5 = document.getElementById('p5');
+  function sealCard() { p5.classList.remove('is-open'); }
+  document.getElementById('envSeal').addEventListener('click', function () { p5.classList.add('is-open'); });
+  document.getElementById('p5Again').addEventListener('click', function () {
+    sealCard();
+    setTimeout(function () { p5.classList.add('is-open'); }, 650);
+  });
+
+  /* ---------- open-to-work widget: the cat studies, thinks, then scans job cards ---------- */
+  var seekEl = document.getElementById('seek');
+  var seekCap = document.getElementById('seekCap');
+  var seekPhase = 'learn';
+  (function buildSeek() {
+    var K = 'stroke="' + INK + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+    var code = '';
+    var ws = [44, 30, 62, 38, 52, 26, 58, 34];
+    var cs = ['#6fe3c4', '#ff9db5', '#ffd36e', '#b9a8ff'];
+    for (var r = 0; r < 16; r++) {
+      var y = 104 + r * 8, ind = (r % 4 === 1 || r % 4 === 2) ? 8 : 0;
+      code += '<rect x="' + (238 + ind) + '" y="' + y + '" width="' + ws[r % 8] * .9 + '" height="3.4" rx="1.7" fill="' + cs[r % 4] + '" opacity=".85"/>';
+    }
+    var card = function (y, cls) {
+      return '<g class="' + (cls || '') + '"><rect class="sc-card" x="238" y="' + y + '" width="88" height="15" rx="3.5" fill="rgba(255,255,255,.1)"/>' +
+        '<circle cx="246" cy="' + (y + 7.5) + '" r="4" fill="' + (cls ? '#ff9db5' : '#6f6680') + '"/>' +
+        '<rect x="254" y="' + (y + 4) + '" width="40" height="3" rx="1.5" fill="#d8cfe6"/><rect x="254" y="' + (y + 9) + '" width="26" height="2.5" rx="1.25" fill="#7f768f"/></g>';
+    };
+    var star = function (x, y, c, cls) {
+      return '<g transform="translate(' + x + ',' + y + ')"><path class="seek-spark ' + cls + '" d="M0 -7 l2.3 5.4 5.4 .8 -3.9 3.8 .9 5.4 -4.7 -2.9 -4.7 2.9 .9 -5.4 -3.9 -3.8 5.4 -.8z" fill="' + c + '" stroke="' + INK + '" stroke-width="2"/></g>';
+    };
+    seekEl && (document.getElementById('seekScene').innerHTML =
+      '<svg class="seek-svg" viewBox="0 0 360 196" preserveAspectRatio="xMidYMax meet">' +
+      '<defs><clipPath id="seekClip"><rect x="234" y="98" width="96" height="62" rx="3"/></clipPath></defs>' +
+      // thought bubble
+      '<g class="seek-bub"><circle cx="118" cy="82" r="4.5" fill="#fffdf9" ' + K + '/><circle cx="130" cy="93" r="2.8" fill="#fffdf9" ' + K + '/>' +
+      '<circle cx="78" cy="46" r="29" fill="#fffdf9" ' + K + '/>' +
+      '<g class="si si-learn"><path d="M63 38 Q70 34 78 38 Q86 34 93 38 V57 Q86 53 78 57 Q70 53 63 57Z" fill="#c8f3e6" ' + K + ' stroke-width="2.5"/><path d="M78 38 V57" ' + K + ' stroke-width="2.5"/><path d="M67 43 H74 M67 48 H74 M82 43 H89 M82 48 H87" stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></g>' +
+      '<g class="si si-think"><g class="seek-rays" stroke="#ffc94d" stroke-width="2.5" stroke-linecap="round"><path d="M78 23 V27 M62 31 L65 34 M94 31 L91 34 M57 45 H61 M95 45 H99"/></g><circle cx="78" cy="43" r="10" fill="#ffe27a" ' + K + ' stroke-width="2.5"/><rect x="73" y="52" width="10" height="7" rx="2" fill="#d8cfe6" ' + K + ' stroke-width="2.5"/></g>' +
+      '<g class="si si-seek"><path d="M71 40 V37 Q71 35 73 35 H83 Q85 35 85 37 V40" fill="none" ' + K + ' stroke-width="2.5"/><rect x="63" y="40" width="30" height="20" rx="4" fill="#ffb8c9" ' + K + ' stroke-width="2.5"/><path d="M63 48 H93" ' + K + ' stroke-width="2"/><rect x="75" y="45.5" width="6" height="5" rx="1.5" fill="#fffdf9" ' + K + ' stroke-width="1.8"/></g>' +
+      '</g>' +
+      // books + mug
+      '<rect x="26" y="161" width="78" height="15" rx="3" fill="#ffd6e2" ' + K + '/><rect x="34" y="147" width="66" height="14" rx="3" fill="#c8f3e6" ' + K + '/><rect x="28" y="134" width="70" height="13" rx="3" fill="#e9e3ff" ' + K + '/>' +
+      '<path d="M40 161 V176 M88 147 V161 M42 134 V147" stroke="' + INK + '" stroke-width="2" opacity=".35"/>' +
+      '<g class="seek-steam" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linecap="round" opacity=".45"><path class="st1" d="M58 110 q-4 -5 0 -10 q4 -5 0 -10"/><path class="st2" d="M66 110 q-4 -5 0 -10 q4 -5 0 -10"/></g>' +
+      '<path d="M52 114 H72 V128 Q72 134 66 134 H58 Q52 134 52 128Z" fill="#fffdf9" ' + K + '/><path d="M72 118 Q79 118 79 123 Q79 128 72 128" fill="none" ' + K + '/>' +
+      // cat (nested viewport keeps the shared tail / blink animations aligned)
+      '<svg x="110" y="64" width="114" height="107" viewBox="48 46 132 124" overflow="visible"><g class="c-squash seek-cat">' +
+      '<g class="c-tail"><path d="' + TAIL + '" fill="none" stroke="#fffdf9" stroke-width="9" stroke-linecap="round"/><path class="k" d="' + TAIL + '" fill="none"/></g>' +
+      '<path class="k" d="' + BODY_POINTY + '" fill="#e9e3ff"/>' +
+      '<g class="seek-eyes"><g class="seek-read"><g class="c-eye"><ellipse cx="84" cy="110" rx="5.5" ry="7.5" fill="' + INK + '"/></g><g class="c-eye"><ellipse cx="116" cy="110" rx="5.5" ry="7.5" fill="' + INK + '"/></g></g></g>' +
+      '<g fill="rgba(255,255,255,.35)" stroke="' + INK + '" stroke-width="3"><circle cx="84" cy="110" r="12.5"/><circle cx="116" cy="110" r="12.5"/></g><path d="M96.5 108 Q100 104 103.5 108" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<path class="k" d="M93 128 Q96.5 133 100 128 Q103.5 133 107 128" fill="none"/>' +
+      blush.replace('cy="126"', 'cy="130"').replace('cy="126"', 'cy="130"') +
+      '</g></svg>' +
+      // laptop
+      '<rect x="228" y="92" width="108" height="74" rx="7" fill="#2b2433" ' + K + '/>' +
+      '<g clip-path="url(#seekClip)">' +
+      '<g class="sc sc-learn"><g class="sc-code">' + code + '</g></g>' +
+      '<g class="sc sc-think" fill="#fffdf9"><circle class="d1" cx="266" cy="129" r="4"/><circle class="d2" cx="282" cy="129" r="4"/><circle class="d3" cx="298" cy="129" r="4"/></g>' +
+      '<g class="sc sc-seek">' + card(102) + card(121, 'sc-hit') + card(140) +
+      '<g class="sc-check"><circle cx="322" cy="128.5" r="6.5" fill="#6fe3c4" stroke="#2b2433" stroke-width="2"/><path d="M318.8 128.6 l2.2 2.2 4 -4.2" fill="none" stroke="#2b2433" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+      '<g class="sc-mag"><circle cx="252" cy="112" r="8" fill="rgba(255,255,255,.18)" stroke="#fffdf9" stroke-width="2.5"/><path d="M258 118 L264 124" stroke="#ffc94d" stroke-width="3.5" stroke-linecap="round"/></g></g>' +
+      '</g>' +
+      '<path d="M216 176 H348 L339 167 H225Z" fill="#d8cfe6" ' + K + '/>' +
+      '<ellipse class="seek-paw" cx="219" cy="166" rx="9" ry="6" fill="#e9e3ff" ' + K + '/>' +
+      // desk
+      '<rect x="8" y="176" width="344" height="12" rx="6" fill="#ead8c6" ' + K + '/>' +
+      star(208, 76, '#ffd36e', 'k1') + star(342, 86, '#9fe3ff', 'k2') +
+      '</svg>');
+  })();
+  var SEEK_ORDER = ['learn', 'think', 'seek'], SEEK_MS = { learn: 3800, think: 3000, seek: 4400 };
+  function setSeek(ph) {
+    seekPhase = ph;
+    if (!seekEl) return;
+    seekEl.setAttribute('data-p', ph);
+    seekCap.classList.remove('in'); void seekCap.offsetWidth;
+    seekCap.textContent = T().seekCaps[ph];
+    seekCap.classList.add('in');
+  }
+  function loopSeek() {
+    setSeek(SEEK_ORDER[(SEEK_ORDER.indexOf(seekPhase) + 1) % 3]);
+    setTimeout(loopSeek, SEEK_MS[seekPhase]);
+  }
+  function placeSeek() {
+    if (!seekEl) return;
+    if (mobile.matches) { seekEl.style.cssText = ''; seekEl.classList.remove('off'); return; }
+    var about = document.getElementById('w-about'), st = document.querySelector('.stickies');
+    var top = about.offsetTop + about.offsetHeight + 22;
+    desktop.classList.remove('seek-roomy');
+    var limit = st && st.offsetParent ? st.offsetTop - 26 : desktop.clientHeight - 112;
+    if (limit - top < 200) { desktop.classList.add('seek-roomy'); limit = desktop.clientHeight - 112; }
+    var h = Math.min(limit - top, 360);
+    if (h < 200) desktop.classList.remove('seek-roomy');
+    seekEl.classList.toggle('off', h < 200);
+    seekEl.style.cssText = 'left:' + about.offsetLeft + 'px;top:' + top + 'px;width:' + Math.min(about.offsetWidth, 640) + 'px;height:' + h + 'px';
+  }
+
+  /* ---------- theme ---------- */
+  var TH_KEY = 'cocofhu-theme';
+  var darkMq = window.matchMedia('(prefers-color-scheme: dark)');
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function theme() { return doc.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  function setTheme(t) {
+    doc.setAttribute('data-theme', t);
+    if (themeMeta) themeMeta.setAttribute('content', t === 'dark' ? '#15111b' : '#f6eee6');
+    syncFrame();
+  }
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var next = theme() === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(TH_KEY, next); } catch (e) {}
+    setTheme(next);
+  });
+  function followSystem() {
+    try { if (localStorage.getItem(TH_KEY)) return; } catch (e) {}
+    setTheme(darkMq.matches ? 'dark' : 'light');
+  }
+  if (darkMq.addEventListener) darkMq.addEventListener('change', followSystem);
+  function syncFrame() {
+    var f = document.querySelector('.cv-frame iframe');
+    if (f && f.contentWindow && f.getAttribute('src')) f.contentWindow.postMessage({ type: 'cocofhu-prefs', lang: lang, theme: theme() }, location.origin);
+  }
+  setTheme(theme());
+
+  /* ---------- clock ---------- */
+  var clock = document.getElementById('clock');
+  function tick() {
+    var d = new Date();
+    clock.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    clock.setAttribute('datetime', d.toISOString());
+  }
+  tick(); setInterval(tick, 15000);
+
+  /* ---------- windows ---------- */
+  var mobile = window.matchMedia('(max-width: 820px)');
+  var desktop = document.getElementById('desktop');
+  var wins = Array.prototype.slice.call(document.querySelectorAll('.win'));
+  var zTop = 20;
+  function isOpen(w) { return !w.classList.contains('is-closed') && !w.classList.contains('is-min'); }
+  function syncDock() {
+    Array.prototype.forEach.call(document.querySelectorAll('.dk[data-open]'), function (b) {
+      var w = document.getElementById(b.getAttribute('data-open'));
+      b.classList.toggle('running', !!w && isOpen(w));
+      b.classList.toggle('active', !!w && isOpen(w) && w.classList.contains('is-top'));
+      b.classList.toggle('minned', !!w && w.classList.contains('is-min'));
+    });
+  }
+  function focusWin(w) {
+    w.style.zIndex = ++zTop;
+    wins.forEach(function (o) { o.classList.toggle('is-top', o === w); });
+    syncDock();
+  }
+  /* ---------- genie minimize: the window is sliced into strips that bend along a funnel into its dock icon ---------- */
+  var dockEl = document.querySelector('.dock');
+  var genieBusy = false;
+  function dockTarget(w) { return document.querySelector('.dock [data-open="' + w.id + '"]') || dockEl; }
+  function smooth(t) { return t * t * (3 - 2 * t); }
+  function easeInOut(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function genie(w, out, done) {
+    if (reduce || mobile.matches) { done(); return; }
+    genieBusy = true;
+    var r = w.getBoundingClientRect();
+    var t = dockTarget(w).getBoundingClientRect();
+    var x0 = r.left, y0 = r.top, W = r.width, H = r.height;
+    var tx = t.left + t.width * .14, tw = t.width * .72, ty = t.top + t.height * .2;
+    var D = ty - y0, N = Math.max(36, Math.min(90, Math.round(H / 5))), bh = H / N;
+    var src = w.cloneNode(true);
+    src.removeAttribute('id');
+    Array.prototype.forEach.call(src.querySelectorAll('[id]'), function (el) { el.removeAttribute('id'); });
+    Array.prototype.forEach.call(src.querySelectorAll('iframe'), function (f) {
+      var ph = document.createElement('div'); ph.className = 'genie-ph'; f.parentNode.replaceChild(ph, f);
+    });
+    src.classList.remove('is-min', 'is-closed', 'is-max', 'dragging');
+    src.classList.add('genie-strip');
+    var layer = document.createElement('div');
+    layer.className = 'genie';
+    var strips = [], scrolls = Array.prototype.map.call(w.querySelectorAll('.wb'), function (el) { return el.scrollTop; });
+    for (var i = 0; i < N; i++) {
+      var band = document.createElement('div'), c = src.cloneNode(true);
+      band.className = 'genie-band';
+      band.style.cssText = 'left:' + x0 + 'px;top:' + (y0 + i * bh) + 'px;width:' + W + 'px;height:' + (bh + .6) + 'px';
+      c.style.cssText = 'top:' + (-i * bh) + 'px;width:' + W + 'px;height:' + H + 'px';
+      band.appendChild(c); layer.appendChild(band); strips.push(band);
+    }
+    document.body.appendChild(layer);
+    strips.forEach(function (c) { Array.prototype.forEach.call(c.querySelectorAll('.wb'), function (el, k) { el.scrollTop = scrolls[k] || 0; }); });
+    w.style.visibility = 'hidden';
+    var dur = out ? 620 : 520, start = 0;
+    function frame(now) {
+      if (!start) start = now;
+      var p = Math.min(1, (now - start) / dur);
+      var q = easeInOut(out ? p : 1 - p);
+      var bend = smooth(Math.min(1, q / .42)), slide = smooth(Math.max(0, (q - .26) / .74));
+      for (var i = 0; i < N; i++) {
+        var s0 = i * bh, yy = y0 + s0 + slide * D, mid = yy + bh / 2;
+        var c = strips[i];
+        if (mid >= ty) { c.style.opacity = '0'; continue; }
+        var f = smooth(Math.min(1, Math.max(0, (mid - y0) / D)));
+        var L = x0 + (tx - x0) * f * bend, R = x0 + W + (tx + tw - x0 - W) * f * bend;
+        c.style.opacity = '1';
+        c.style.transform = 'translate(' + (L - x0).toFixed(2) + 'px,' + (slide * D).toFixed(2) + 'px) scaleX(' + Math.max(.002, (R - L) / W).toFixed(4) + ')';
+      }
+      if (p < 1) requestAnimationFrame(frame);
+      else { layer.remove(); w.style.visibility = ''; genieBusy = false; done(); }
+    }
+    requestAnimationFrame(frame);
+  }
+  function bounceDock(w) {
+    var b = dockTarget(w);
+    if (b === dockEl) return;
+    b.classList.remove('bounce'); void b.offsetWidth; b.classList.add('bounce');
+  }
+
+  function openWin(id) {
+    var w = document.getElementById(id);
+    if (!w) return;
+    var f = w.querySelector('iframe[data-src]');
+    if (f) { f.src = f.getAttribute('data-src') + '&lang=' + lang + '&theme=' + theme(); f.removeAttribute('data-src'); }
+    if (w.classList.contains('is-min') && !genieBusy) {
+      bounceDock(w);
+      focusWin(w);
+      genie(w, false, function () { w.classList.remove('is-min'); syncDock(); });
+      w.classList.remove('is-closed');
+      w.style.visibility = reduce || mobile.matches ? '' : 'hidden';
+      w.classList.remove('is-min');
+      return;
+    }
+    if (id === 'w-card' && w.classList.contains('is-closed')) sealCard();
+    w.classList.remove('is-closed', 'is-min');
+    focusWin(w);
+    syncDock();
+    if (mobile.matches && getComputedStyle(w).position !== 'fixed') w.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (id === 'w-term' && !mobile.matches) setTimeout(function () { termIn.focus({ preventScroll: true }); }, 60);
+  }
+  function closeWin(w, cls) { w.classList.add(cls); w.classList.remove('is-top'); syncDock(); }
+  function minWin(w) {
+    if (genieBusy) return;
+    genie(w, true, function () { closeWin(w, 'is-min'); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function (b) {
+    var inDock = !!b.closest('.dock');
+    b.addEventListener('click', function () {
+      var w = document.getElementById(b.getAttribute('data-open'));
+      if (inDock && w && isOpen(w) && !mobile.matches) {
+        if (w.classList.contains('is-top')) minWin(w); else focusWin(w);
+        return;
+      }
+      openWin(b.getAttribute('data-open'));
     });
   });
+  wins.forEach(function (w) {
+    w.addEventListener('pointerdown', function (e) {
+      focusWin(w);
+      var r = w.getBoundingClientRect();
+      if (!mobile.matches && e.clientX > r.right - 18 && e.clientY > r.bottom - 18) {
+        w.classList.add('resizing');
+        document.addEventListener('pointerup', function () { w.classList.remove('resizing'); }, { once: true });
+      }
+    });
+    w.querySelector('.l-close').addEventListener('click', function (e) { e.stopPropagation(); closeWin(w, 'is-closed'); });
+    w.querySelector('.l-min').addEventListener('click', function (e) { e.stopPropagation(); minWin(w); });
+    w.querySelector('.l-max').addEventListener('click', function (e) { e.stopPropagation(); w.classList.toggle('is-max'); });
+    var tb = w.querySelector('.tb');
+    tb.addEventListener('dblclick', function (e) { if (!e.target.closest('.lights')) w.classList.toggle('is-max'); });
+    tb.addEventListener('pointerdown', function (e) {
+      if (mobile.matches || e.button !== 0 || e.target.closest('.lights') || w.classList.contains('is-max')) return;
+      var sx = e.clientX - w.offsetLeft, sy = e.clientY - w.offsetTop;
+      w.classList.add('dragging');
+      tb.setPointerCapture(e.pointerId);
+      function move(ev) {
+        var W = desktop.clientWidth, H = desktop.clientHeight;
+        var x = Math.min(W - 90, Math.max(90 - w.offsetWidth, ev.clientX - sx));
+        var y = Math.min(H - 48, Math.max(30, ev.clientY - sy));
+        w.style.left = x + 'px'; w.style.top = y + 'px'; w.style.marginLeft = '0';
+      }
+      function up() { w.classList.remove('dragging'); tb.removeEventListener('pointermove', move); tb.removeEventListener('pointerup', up); tb.removeEventListener('pointercancel', up); }
+      tb.addEventListener('pointermove', move); tb.addEventListener('pointerup', up); tb.addEventListener('pointercancel', up);
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var top = wins.filter(isOpen).sort(function (a, b) { return (+b.style.zIndex || 0) - (+a.style.zIndex || 0); })[0];
+    if (top && top.classList.contains('is-max')) top.classList.remove('is-max');
+    else if (top && (top.id === 'w-cv' || top.id === 'w-card')) closeWin(top, 'is-closed');
+  });
+  focusWin(document.getElementById('w-about'));
+  syncDock();
 
-  /* ---------- raster grid (VISUAL card) ---------- */
-  var raster = document.querySelector('.raster');
-  if (raster) {
-    var cells = '', N = 7;
-    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
-      var inside = Math.abs(x - 3) <= y / 2 + 0.01; // little pixel triangle
-      cells += '<i' + (inside ? ' class="on" style="--k:' + (y * N + x) + '"' : '') + '></i>';
+  /* ---------- draggable bits (sticky notes, pet) ---------- */
+  function draggable(el, onTap) {
+    var dx = 0, dy = 0;
+    el.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 || (mobile.matches && el !== pet)) { return; }
+      var sx = e.clientX - dx, sy = e.clientY - dy, moved = false, ox = e.clientX, oy = e.clientY;
+      el.setPointerCapture(e.pointerId);
+      el.style.zIndex = el === pet ? 870 : 30;
+      function move(ev) {
+        if (!moved && Math.abs(ev.clientX - ox) + Math.abs(ev.clientY - oy) < 5) return;
+        if (!moved) { moved = true; el.classList.add('dragging'); }
+        dx = ev.clientX - sx; dy = ev.clientY - sy;
+        el.style.translate = dx + 'px ' + dy + 'px';
+      }
+      function up() {
+        el.classList.remove('dragging');
+        el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+        if (!moved && onTap) onTap();
+      }
+      el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.sticky'), function (s) { draggable(s); });
+
+  /* ---------- desktop pet ---------- */
+  var pet = document.getElementById('pet');
+  var petBody = document.getElementById('petBody');
+  var petSay = document.getElementById('petSay');
+  var FORMS = ['yume', 'yozora', 'sakura', 'soda', 'nemu', 'kaito', 'hanli', 'kurumi'];
+  var form = 0, sayTimer = 0;
+  function say(text, ms) {
+    petSay.textContent = text;
+    petSay.classList.add('on');
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(function () { petSay.classList.remove('on'); }, ms || 2600);
+  }
+  function transform() {
+    form = (form + 1) % FORMS.length;
+    petBody.innerHTML = catSVG(FORMS[form]);
+    pet.classList.remove('boing'); void pet.offsetWidth; pet.classList.add('boing');
+    say(T().tf[FORMS[form]], 2400);
+  }
+  draggable(pet, transform);
+  setTimeout(function () { say(mobile.matches ? T().greetM : T().greet, 4200); }, reduce ? 0 : 1200);
+  var lineIdx = 0;
+  setInterval(function () {
+    if (document.hidden || petSay.classList.contains('on')) return;
+    var L = T().lines; say(L[lineIdx++ % L.length], 2800);
+  }, 16000);
+
+  /* ---------- terminal ---------- */
+  var termOut = document.getElementById('termOut');
+  var termIn = document.getElementById('termIn');
+  var termBox = document.getElementById('term');
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function print(html) { var d = document.createElement('div'); d.innerHTML = html; termOut.appendChild(d); termBox.scrollTop = termBox.scrollHeight; }
+  function t2(en, zh) { return lang === 'en' ? en : zh; }
+  function tk(cmd, label) { return '<button type="button" class="tk" data-run="' + esc(cmd) + '">' + esc(label || cmd) + '</button>'; }
+  function opt(cmd, label) { return '<button type="button" class="tk tk-opt" data-run="' + esc(cmd) + '">' + esc(label) + '</button>'; }
+  function seq(lines, gap, done) {
+    var i = 0;
+    (function next() {
+      if (i >= lines.length) { if (done) done(); return; }
+      print(lines[i++]);
+      setTimeout(next, reduce ? 0 : gap);
+    })();
+  }
+  var HELP = [
+    ['whoami', 'who is this', '我是谁'], ['projects', 'what I built', '做过什么'], ['skills', 'tech stack', '技术栈'],
+    ['now', 'what I am up to', '最近在做'], ['resume', 'open my résumé', '打开简历'], ['contact', 'how to reach me', '联系方式'],
+    ['theme', 'dark / light', '切换深浅色'], ['lang', 'English / 中文', '切换语言'], ['open card', 'a letter for you', '一封给你的信'],
+    ['grasp solo "…"', 'run a (demo) cloud agent', '跑一个（演示）云端 Agent'], ['cat', 'poke the desktop cat', '戳一下桌宠'], ['clear', 'clear the screen', '清屏']
+  ];
+  var CMDS = {
+    help: function () {
+      return t2('Commands (click or type, Tab completes):', '可用命令（点一下或输入，Tab 补全）：') + '\n' +
+        HELP.map(function (h) {
+          var run = h[0] === 'grasp solo "…"' ? t2('grasp solo "make the cat dance"', 'grasp solo "让猫跳支舞"') : h[0];
+          return '  ' + tk(run, h[0]) + '                '.slice(h[0].length) + t2(h[1], h[2]);
+        }).join('\n') +
+        '\n<span class="dim">' + t2('psst… try ', '悄悄说：试试 ') + '</span>' + tk('sudo hire-me');
+    },
+    whoami: function () {
+      return t2('Feng Hu (cocofhu) · backend engineer, 5 years at Tencent\nBuilding AI agent platforms: SkillHub, LoopForge, Grasp\nINTP · <span class="ok">open to work</span> → ' + tk('sudo hire-me'),
+        '胡丰（cocofhu）· 腾讯 5 年后端研发\n在做 AI Agent 平台：SkillHub、LoopForge、Grasp\nINTP · <span class="ok">正在看机会</span> → ' + tk('sudo hire-me'));
+    },
+    projects: function () {
+      openWin('w-work');
+      return t2('<span class="ok">✓</span> opened Work\n  SkillHub   core backend   10× faster skill evals\n  LoopForge  open-source    6.3k★, led ~90% of promotion\n  Grasp      solo author    353★, 48 releases in 4 months  ' + tk('grasp solo "fix the flaky test"', 'try it →'),
+        '<span class="ok">✓</span> 已打开「作品」\n  SkillHub   核心后端   Skill 评测提速 10×\n  LoopForge  开源运营   6.3k★，约 90% 的宣发与直播\n  Grasp      独立作者   353★，4 个月 48 个版本  ' + tk('grasp solo "修好那个偶发失败的测试"', '试一下 →'));
+    },
+    skills: function () {
+      return t2('agents   Multi-Agent (ReAct / Planner / A2A) · MCP / ACP · E2B sandboxes · evals\nlang     Go (main) · Scala · PHP · TypeScript / Vue 3\ndata     MySQL · Redis · ClickHouse · Spark · Calcite · vector DB\ninfra    Docker · Kubernetes / Helm · CI gates · observability',
+        'agent    Multi-Agent（ReAct / Planner / A2A）· MCP / ACP · E2B 沙箱 · 评测\n语言     Go（主力）· Scala · PHP · TypeScript / Vue 3\n数据     MySQL · Redis · ClickHouse · Spark · Calcite · 向量库\n工程     Docker · Kubernetes / Helm · CI 门禁 · 可观测');
+    },
+    now: function () { openWin('w-notes'); return t2('<span class="ok">✓</span> opened Notes', '<span class="ok">✓</span> 已打开「备忘录」'); },
+    resume: function () { openWin('w-cv'); return t2('<span class="ok">✓</span> opened resume.pdf · <a href="resume/" target="_blank" rel="noopener">full page ↗</a>', '<span class="ok">✓</span> 已打开 简历.pdf · <a href="resume/" target="_blank" rel="noopener">完整页面 ↗</a>'); },
+    contact: function () { return 'email   <a href="mailto:cocofhu@outlook.com">cocofhu@outlook.com</a>\ngithub  <a href="https://github.com/cocofhu" target="_blank" rel="noopener">github.com/cocofhu</a>'; },
+    cat: function () { transform(); return '<span class="dim">' + t2('(the cat transformed)', '（桌宠变身了）') + '</span>'; },
+    ls: function () {
+      return [tk('open about', 'about.md'), tk('open work', t2('work/', '作品/')), tk('open notes', t2('notes.md', '备忘录.md')), tk('open resume', t2('resume.pdf', '简历.pdf')), tk('open card', t2('calling-card.txt', '预告信.txt'))].join('  ');
+    },
+    pwd: function () { return '/home/cocofhu'; },
+    date: function () { return new Date().toString(); },
+    history: function () { return hist.map(function (h, i) { return '  ' + (i + 1) + '  ' + tk(h); }).join('\n') || t2('(empty)', '（空）'); },
+    clear: function () { termOut.innerHTML = ''; return null; },
+    exit: function () { closeWin(document.getElementById('w-term'), 'is-closed'); return null; },
+    'sudo hire-me': function () {
+      openWin('w-cv');
+      return t2('[sudo] checking permissions… <span class="ok">granted</span>\n<span class="ok">✓</span> opened resume.pdf\n<span class="ok">✓</span> mail me at <a href="mailto:cocofhu@outlook.com">cocofhu@outlook.com</a>\nLooking forward to talking with you!',
+        '[sudo] 正在确认权限… <span class="ok">已授权</span>\n<span class="ok">✓</span> 已打开 简历.pdf\n<span class="ok">✓</span> 邮件请发 <a href="mailto:cocofhu@outlook.com">cocofhu@outlook.com</a>\n期待和你聊聊！');
+    },
+    a: function () { return pick('A'); },
+    b: function () { return pick('B'); }
+  };
+  CMDS.work = CMDS.projects; CMDS.cv = CMDS.resume; CMDS.mail = CMDS.contact; CMDS['?'] = CMDS.help; CMDS.hire = CMDS['sudo hire-me'];
+  CMDS.sudo = function () { return t2('usage: ', '用法：') + tk('sudo hire-me'); };
+  CMDS.card = function () { return CMDS['open card'](); };
+  var ALIAS = { '帮助': 'help', '我是谁': 'whoami', '作品': 'projects', '项目': 'projects', '技能': 'skills', '最近': 'now', '简历': 'resume', '联系': 'contact', '邮件': 'contact', '清屏': 'clear', '主题': 'theme', '深色': 'theme dark', '浅色': 'theme light', '语言': 'lang', '猫': 'cat', '预告信': 'open card', '招聘': 'sudo hire-me', '1': 'a', '2': 'b' };
+  var WINS = { about: 'w-about', work: 'w-work', notes: 'w-notes', resume: 'w-cv', cv: 'w-cv', card: 'w-card', term: 'w-term' };
+  Object.keys(WINS).forEach(function (k) {
+    CMDS['open ' + k] = function () { openWin(WINS[k]); return '<span class="ok">✓</span> ' + t2('opened ', '已打开 ') + k; };
+  });
+  CMDS.open = function () { return t2('usage: open ', '用法：open ') + Object.keys(WINS).map(function (k) { return tk('open ' + k, k); }).join(' '); };
+  function themeTo(t) {
+    try { localStorage.setItem(TH_KEY, t); } catch (e) {}
+    setTheme(t);
+  }
+  CMDS.theme = function () { var t = theme() === 'dark' ? 'light' : 'dark'; themeTo(t); return '<span class="ok">✓</span> theme → ' + t; };
+  CMDS['theme dark'] = function () { themeTo('dark'); return '<span class="ok">✓</span> theme → dark'; };
+  CMDS['theme light'] = function () { themeTo('light'); return '<span class="ok">✓</span> theme → light'; };
+  function langTo(l) { try { localStorage.setItem(LS_KEY, l); } catch (e) {} setLang(l); renderChips(); }
+  CMDS.lang = function () { var l = lang === 'en' ? 'zh' : 'en'; langTo(l); return '<span class="ok">✓</span> lang → ' + l; };
+  CMDS['lang en'] = function () { langTo('en'); return '<span class="ok">✓</span> lang → en'; };
+  CMDS['lang zh'] = function () { langTo('zh'); return '<span class="ok">✓</span> lang → zh'; };
+
+  // the boot run asks a question; answering it really switches the palette
+  function pick(c) {
+    Array.prototype.forEach.call(termOut.querySelectorAll('.tk-opt'), function (b) { b.disabled = true; b.classList.toggle('on', b.getAttribute('data-run') === c); });
+    var t = c === 'A' ? 'light' : 'dark';
+    busy = true;
+    seq([
+      '<span class="dim">' + t2('→ applying palette ', '→ 应用配色 ') + c + ' · ' + (t === 'dark' ? t2('night', '夜色') : t2('cream', '奶油')) + '…</span>',
+      '<span class="ok">✓ ' + t2('palette applied — look around', '配色已生效，看看四周') + '</span>',
+      '<span class="ok">✓ tests 12/12 · e2e passed</span>',
+      '<span class="ok">✓ PR #42 ' + t2('opened · waiting for your review', '已创建 · 等你审阅') + '</span>',
+      '<span class="dim">' + t2('changed your mind? ', '想换一个？') + '</span>' + opt(c === 'A' ? 'B' : 'A', c === 'A' ? t2('[B] night', '[B] 夜色') : t2('[A] cream', '[A] 奶油'))
+    ], 380, function () { busy = false; });
+    setTimeout(function () { themeTo(t); }, reduce ? 0 : 380);
+    return null;
+  }
+  function question() {
+    return '<span class="q">? ' + t2('two palettes, which one?', '两种配色，选哪个？') + '</span> ' + opt('A', t2('[A] cream', '[A] 奶油')) + ' ' + opt('B', t2('[B] night', '[B] 夜色'));
+  }
+  function graspSolo(task) {
+    busy = true;
+    seq([
+      '<span class="dim">' + t2('→ provisioning sandbox for: ', '→ 为任务准备沙箱：') + esc(task) + '</span>',
+      '<span class="ok">✓ sandbox ready · e2b · ' + (1.6 + Math.random()).toFixed(1) + 's</span>',
+      '<span class="ok">✓ agent connected · ' + ['claude-code', 'codex', 'cursor', 'kimi-code'][Math.floor(Math.random() * 4)] + '</span>',
+      '<span class="dim">' + t2('… agent is reading the repo, writing code, running tests', '… Agent 正在读仓库、写代码、跑测试') + '</span>',
+      '<span class="ok">✓ ' + t2('done · diff ready for review', '完成 · diff 等你审阅') + '</span>',
+      '<span class="dim">' + t2('(this is a demo — the real thing: ', '（这是演示，真家伙在这：') + '<a href="https://github.com/cocofhu/grasp" target="_blank" rel="noopener">github.com/cocofhu/grasp ↗</a>' + t2(')', '）') + '</span>'
+    ], 420, function () { busy = false; });
+  }
+  function dist(a, b) {
+    var m = [], i, j;
+    for (i = 0; i <= a.length; i++) { m[i] = [i]; }
+    for (j = 1; j <= b.length; j++) m[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++)
+      m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return m[a.length][b.length];
+  }
+  var NAMES = ['help', 'whoami', 'projects', 'skills', 'now', 'resume', 'contact', 'theme', 'lang', 'open', 'grasp', 'cat', 'clear', 'ls', 'history', 'sudo hire-me', 'exit'];
+  var hist = [], hi = 0, busy = false;
+  function run(raw) {
+    var cmd = raw.trim().replace(/\s+/g, ' ');
+    print('<span class="term-ps">~ $</span> <span class="cmd">' + esc(raw) + '</span>');
+    if (!cmd) return;
+    hist.push(cmd); hi = hist.length;
+    var key = ALIAS[cmd] || cmd.toLowerCase();
+    if (/^echo /.test(key)) { print(esc(cmd.slice(5))); return; }
+    var g = /^grasp(?: solo)?\s*(.*)$/i.exec(cmd);
+    if (g) {
+      var task = g[1].replace(/^["“']|["”']$/g, '');
+      if (!task) { print(t2('usage: ', '用法：') + tk(t2('grasp solo "make the cat dance"', 'grasp solo "让猫跳支舞"'), 'grasp solo "…"')); return; }
+      graspSolo(task); return;
     }
-    raster.innerHTML = cells;
+    var fn = CMDS[key];
+    if (fn) { var out = fn(); if (out != null) print(out); return; }
+    var best = null, bd = 3;
+    NAMES.forEach(function (n) { var d = dist(key, n); if (d < bd) { bd = d; best = n; } });
+    print(t2('zsh: command not found: ', 'zsh: 找不到命令：') + esc(cmd) + '  <span class="dim">' +
+      (best ? t2('did you mean ', '你是想输入 ') + '</span>' + tk(best) + '<span class="dim">' + t2('?', '？') : t2('(try ', '（试试 ') + '</span>' + tk('help') + '<span class="dim">' + t2(')', '）')) + '</span>');
   }
-
-  /* ---------- intro sequence ---------- */
-  var intro = document.getElementById('intro');
-  var word = document.getElementById('introWord');
-  if (word) {
-    word.innerHTML = 'cocofhu'.split('').map(function (c, i) {
-      return '<span class="iw" style="--i:' + i + '"><span>' + c + '</span></span>';
-    }).join('');
-  }
-  function startPage() {
-    doc.classList.add('ready');
-    observe();
-  }
-  if (reduce || !intro) {
-    if (intro) intro.remove();
-    doc.classList.add('ready', 'intro-done');
-    observeStatic();
-  } else {
-    doc.classList.add('intro-on');
-    var done = false;
-    var finish = function () {
-      if (done) return; done = true;
-      doc.classList.add('intro-open');
-      setTimeout(startPage, 380);
-      setTimeout(function () { doc.classList.add('intro-done'); doc.classList.remove('intro-on'); intro.remove(); }, 1300);
-    };
-    var t = setTimeout(finish, 1750);
-    intro.addEventListener('click', function () { clearTimeout(t); finish(); });
-    window.addEventListener('keydown', function () { clearTimeout(t); finish(); }, { once: true });
-  }
-
-  /* ---------- reveal on scroll ---------- */
-  function observe() {
-    var els = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) { observeStatic(); return; }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
-    Array.prototype.forEach.call(els, function (el) { io.observe(el); });
-  }
-  function observeStatic() {
-    Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (el) { el.classList.add('in'); });
-  }
-
-  /* ---------- annotation bubbles ---------- */
-  var openMark = null;
-  function place(m) {
-    var b = m.querySelector('.bubble');
-    if (!b) return;
-    b.style.setProperty('--shift', '0px');
-    var r = b.getBoundingClientRect(), pad = 10, vw = window.innerWidth, s = 0;
-    if (r.left < pad) s = pad - r.left; else if (r.right > vw - pad) s = (vw - pad) - r.right;
-    b.style.setProperty('--shift', s + 'px');
-  }
-  // delegated, so marks survive language re-renders
-  document.addEventListener('mouseover', function (e) {
-    var m = e.target.closest && e.target.closest('.mark');
-    if (m && !m.contains(e.relatedTarget)) place(m);
-  });
-  document.addEventListener('focusin', function (e) {
-    var m = e.target.closest && e.target.closest('.mark'); if (m) place(m);
-  });
-  document.addEventListener('click', function (e) {
-    var m = e.target.closest && e.target.closest('.mark');
-    if (!m) return;
+  termOut.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.tk');
+    if (!b || b.disabled) return;
     e.stopPropagation();
-    if (openMark && openMark !== m) openMark.classList.remove('open');
-    m.classList.toggle('open');
-    openMark = m.classList.contains('open') ? m : null;
-    place(m);
-  }, true);
-  onLangChange.push(function () { openMark = null; });
-  document.addEventListener('click', function () { if (openMark) { openMark.classList.remove('open'); openMark = null; } });
-
-  /* ---------- hero cat: eyes follow, click = squash jump + stars ---------- */
-  var heroCat = document.getElementById('heroCat');
-  var say = document.getElementById('heroSay');
-  var li = 0;
-  if (say) say.textContent = tr().lines[0];
-  /* click = magical-girl transform: ghost cat cycles through forms and back */
-  var FORMS = ['yume', 'kaito', 'kurumi', 'hanli', 'yozora', 'sakura', 'soda', 'nemu'];
-  var fi = 0, sayKey = null;
-  onLangChange.push(function (T) { if (say) { say.textContent = sayKey === null ? T.lines[li] : T.tf[sayKey]; say.classList.toggle('say--long', say.textContent.length > 14); } });
-  if (heroCat) {
-    var eyes = heroCat.querySelector('.c-eyes');
-    if (!reduce) {
-      window.addEventListener('pointermove', function (e) {
-        if (!eyes) return;
-        var r = heroCat.getBoundingClientRect();
-        var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.5);
-        var d = Math.max(1, Math.hypot(dx, dy)), k = Math.min(1, d / 400);
-        eyes.style.transform = 'translate(' + (dx / d * 6 * k).toFixed(2) + 'px,' + (dy / d * 5 * k).toFixed(2) + 'px)';
-      }, { passive: true });
-    }
-    var slot = heroCat.querySelector('[data-cat]');
-    var stage = heroCat.parentNode;
-    var burnT = 0;
-    function swap() {
-      fi = (fi + 1) % FORMS.length;
-      slot.setAttribute('data-cat', FORMS[fi]);
-      slot.innerHTML = catSVG(FORMS[fi], false);
-      var ne = slot.querySelector('.c-eyes');
-      if (ne && eyes) ne.style.transform = eyes.style.transform;
-      eyes = ne;
-      sayKey = fi; say.textContent = tr().tf[fi];
-      say.classList.toggle('say--long', say.textContent.length > 14);
-      clearTimeout(burnT); heroCat.classList.remove('hanli-burn');
-      if (FORMS[fi] === 'hanli' && !reduce) burnT = setTimeout(function () { heroCat.classList.add('hanli-burn'); burnT = setTimeout(function () { heroCat.classList.remove('hanli-burn'); }, 1200); }, 300);
-      say.classList.remove('pop-say'); void say.offsetWidth; say.classList.add('pop-say');
-    }
-    /* jelly transform driven by a spring: press -> squash, swap at the bottom, spring back up (~350ms).
-       A new press mid-flight retargets from the current state, no waiting. */
-    var sx = 0, sv = 0, target = 0, swapArmed = false, raf = 0, last = 0;
-    var K = 1100, C = 30;
-    function squashEl() { return slot.querySelector('.c-squash'); }
-    function paint() {
-      var el = squashEl(); if (!el) return;
-      if (sx === 0 && target === 0) { el.style.transform = ''; return; }
-      var ty = sx < 0 ? sx * 28 : 0;
-      el.style.transform = 'translateY(' + ty.toFixed(2) + '%) scale(' + (1 + 0.4 * sx).toFixed(4) + ',' + (1 - 0.62 * sx).toFixed(4) + ')';
-    }
-    function step(now) {
-      var dt = Math.min(0.032, (now - last) / 1000 || 0.016); last = now;
-      for (var i = 0; i < 4; i++) { var a = K * (target - sx) - C * sv; sv += a * dt / 4; sx += sv * dt / 4; }
-      if (swapArmed && sx >= 0.78) { swapArmed = false; swap(); target = 0; }
-      if (target === 0 && Math.abs(sx) < 0.003 && Math.abs(sv) < 0.08) { sx = 0; sv = 0; paint(); raf = 0; return; }
-      paint(); raf = requestAnimationFrame(step);
-    }
-    function transform() {
-      heroCat.classList.add('tf');
-      if (reduce) { swap(); return; }
-      clearTimeout(burnT); heroCat.classList.remove('hanli-burn');
-      target = 1; swapArmed = true;
-      if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
-    }
-    heroCat.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && e.button !== 0) return; transform(); });
-    heroCat.addEventListener('click', function (e) { if (e.detail === 0) transform(); }); // keyboard (Enter / Space)
-    /* instant press feedback (mouse / touch / pen), independent of the transform */
-    function release() { heroCat.classList.remove('pressed'); }
-    heroCat.addEventListener('pointerdown', function (e) { if (e.button === 0 || e.pointerType !== 'mouse') heroCat.classList.add('pressed'); });
-    ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(function (t) { heroCat.addEventListener(t, release); });
+    if (busy) return;
+    run(b.getAttribute('data-run'));
+    termIn.focus({ preventScroll: true });
+  });
+  var chips = document.createElement('div');
+  chips.className = 'term-chips';
+  termBox.appendChild(chips);
+  function renderChips() {
+    chips.innerHTML = ['help', 'whoami', 'projects', 'resume', 'theme', 'sudo hire-me'].map(function (c) { return '<button type="button" data-run="' + c + '">' + c + '</button>'; }).join('');
   }
-  function burst(host, n) {
-    var colors = ['#ffd36e', '#9fe3ff', '#ff9db5', '#b8f3e6', '#c9b8ff'];
-    for (var i = 0; i < n; i++) {
-      var s = document.createElement('i');
-      s.className = 'spark-p';
-      var a = (Math.PI * 2 * i) / n + Math.random() * 0.4;
-      var dist = 110 + Math.random() * 60;
-      s.style.setProperty('--x', (Math.cos(a) * dist).toFixed(0) + 'px');
-      s.style.setProperty('--y', (Math.sin(a) * dist * 0.8 - 30).toFixed(0) + 'px');
-      s.style.setProperty('--r', (Math.random() * 360).toFixed(0) + 'deg');
-      s.style.background = colors[i % colors.length];
-      host.appendChild(s);
-      setTimeout(function (el) { el.remove(); }.bind(null, s), 900);
-    }
-  }
-
-  /* ---------- scroll buddy ---------- */
-  var buddy = document.getElementById('buddy');
-  var buddyBody = document.getElementById('buddyBody');
-  var buddySay = document.getElementById('buddySay');
-  var hero = document.getElementById('hero');
-  var topBar = document.getElementById('top');
-  var lastY = window.scrollY, tilt = 0, raf = 0, current = '';
-  onLangChange.push(function (T) { if (current && T.sections[current]) buddySay.textContent = T.sections[current]; });
-  function onScroll() {
-    if (raf) return;
-    raf = requestAnimationFrame(function () {
-      raf = 0;
-      var y = window.scrollY, v = y - lastY; lastY = y;
-      var heroBottom = hero ? hero.getBoundingClientRect().bottom : 0;
-      buddy.classList.toggle('show', heroBottom < window.innerHeight * 0.35);
-      if (topBar) {
-        if (v > 6 && y > 240) topBar.classList.add('hide');
-        else if (v < -6 || y < 120) topBar.classList.remove('hide');
-      }
-      if (!reduce) {
-        tilt += (Math.max(-18, Math.min(18, v * 0.6)) - tilt) * 0.5;
-        buddyBody.style.transform = 'rotate(' + tilt.toFixed(1) + 'deg) translateY(' + (Math.min(10, Math.abs(v) * 0.25)).toFixed(1) + 'px)';
-        clearTimeout(onScroll.t);
-        onScroll.t = setTimeout(function () { tilt = 0; buddyBody.style.transform = ''; }, 140);
-      }
-      // section line
-      var sec = '';
-      ['recent', 'about'].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.5) sec = id;
-      });
-      if (sec !== current) {
-        current = sec;
-        var SL = tr().sections;
-        if (sec && SL[sec]) {
-          buddySay.textContent = SL[sec];
-          buddySay.classList.remove('on'); void buddySay.offsetWidth; buddySay.classList.add('on');
-        }
-      }
-      // about: peek cat
-      var peek = document.getElementById('peek');
-      if (peek) {
-        var r = peek.parentNode.getBoundingClientRect();
-        peek.classList.toggle('up', r.top < window.innerHeight * 0.7 && r.bottom > 0);
-      }
-    });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-  if (buddy) buddy.addEventListener('click', function () { jump('#main'); });
-
-  /* ---------- page-transition wipe for in-page jumps ---------- */
-  var wipe = document.getElementById('wipe');
-  function jump(hash, x, y) {
-    var target = document.querySelector(hash);
-    if (!target) return;
-    if (reduce || !wipe) { target.scrollIntoView(); return; }
-    wipe.style.setProperty('--wx', (x == null ? window.innerWidth / 2 : x) + 'px');
-    wipe.style.setProperty('--wy', (y == null ? window.innerHeight / 2 : y) + 'px');
-    wipe.classList.remove('out'); wipe.classList.add('in');
-    setTimeout(function () {
-      if (hash === '#main') window.scrollTo(0, 0); else target.scrollIntoView();
-      wipe.classList.remove('in'); wipe.classList.add('out');
-      setTimeout(function () { wipe.classList.remove('out'); }, 650);
-    }, 520);
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-jump]'), function (a) {
-    a.addEventListener('click', function (e) {
+  renderChips();
+  chips.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || busy) return;
+    e.stopPropagation();
+    run(b.getAttribute('data-run'));
+    termIn.focus({ preventScroll: true });
+  });
+  termIn.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { if (busy) { e.preventDefault(); return; } run(termIn.value); termIn.value = ''; }
+    else if (e.key === 'ArrowUp') { if (hi > 0) { termIn.value = hist[--hi]; } e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { termIn.value = hi < hist.length - 1 ? hist[++hi] : (hi = hist.length, ''); e.preventDefault(); }
+    else if (e.key === 'l' && e.ctrlKey) { termOut.innerHTML = ''; e.preventDefault(); }
+    else if (e.key === 'Tab') {
       e.preventDefault();
-      jump(a.getAttribute('href'), e.clientX || null, e.clientY || null);
-    });
+      var v = termIn.value.toLowerCase();
+      if (!v) return;
+      var all = NAMES.concat(Object.keys(WINS).map(function (k) { return 'open ' + k; }), ['theme dark', 'theme light', 'lang en', 'lang zh', 'grasp solo "']);
+      var hits = all.filter(function (n) { return n.indexOf(v) === 0; });
+      if (hits.length === 1) termIn.value = hits[0] + (/"$/.test(hits[0]) ? '' : ' ');
+      else if (hits.length > 1) print('<span class="term-ps">~ $</span> <span class="cmd">' + esc(termIn.value) + '</span>\n' + hits.map(function (h) { return tk(h.replace(/ "$/, ''), h); }).join('  '));
+    }
   });
+  termBox.addEventListener('click', function () { if (!String(window.getSelection())) termIn.focus({ preventScroll: true }); });
 
-  /* ---------- title letters jiggle on hover ---------- */
-  Array.prototype.forEach.call(document.querySelectorAll('.tbox'), function (b) {
-    b.addEventListener('mouseenter', function () {
-      b.classList.remove('jig'); void b.offsetWidth; b.classList.add('jig');
-    });
-  });
-
-  /* ---------- phantom thief cat on the tape ---------- */
-  var thief = document.getElementById('thief');
-  var cc = document.getElementById('cc');
-  var ccLast = null, ccTimer = 0;
-  function ccPlain(T) {
-    return [T.cc.title].concat(T.cc.lines.map(function (l) {
-      return typeof l === 'string' ? l : l.map(function (x) { return typeof x === 'string' ? x : x[0]; }).join('');
-    }), [T.cc.sign]).join(' ');
+  // boot script: a Grasp Solo run, typed out once
+  var BOOT = lang === 'en' ? [
+    ['cmd', 'grasp solo "add a dark mode to the settings page"'],
+    ['ok', '✓ sandbox ready · e2b · 2.1s'],
+    ['ok', '✓ agent connected · claude-code'],
+    ['ok', '✓ app preview → :5173'],
+    ['q', ''],
+    ['dim', 'This is my terminal. Pick a palette above, or type help.']
+  ] : [
+    ['cmd', 'grasp solo "给设置页加上深色模式"'],
+    ['ok', '✓ sandbox ready · e2b · 2.1s'],
+    ['ok', '✓ agent connected · claude-code'],
+    ['ok', '✓ app preview → :5173'],
+    ['q', ''],
+    ['dim', '这是我的终端。点上面选个配色，或者输入 help 四处看看。']
+  ];
+  function boot(i) {
+    if (i >= BOOT.length) return;
+    var kind = BOOT[i][0], text = BOOT[i][1];
+    if (kind === 'cmd') {
+      var d = document.createElement('div');
+      d.innerHTML = '<span class="term-ps">~ $</span> <span class="cmd"></span>';
+      termOut.appendChild(d);
+      var span = d.querySelector('.cmd'), k = 0;
+      (function type() {
+        if (k <= text.length) { span.textContent = text.slice(0, k++); setTimeout(type, reduce ? 0 : 38); }
+        else setTimeout(function () { boot(i + 1); }, reduce ? 0 : 420);
+      })();
+    } else {
+      print(kind === 'q' ? question() : '<span class="' + kind + '">' + esc(text) + '</span>');
+      setTimeout(function () { boot(i + 1); }, reduce ? 0 : 360);
+    }
   }
-  function renderCC(T) {
-    if (!cc) return;
-    var k = 0;
-    var rk = function (txt, seed) { // ransom + stagger index
-      return ransom(txt, seed).replace(/<i class="rn /g, function () { return '<i style="--k:' + (k++) + '" class="rn '; });
-    };
-    // ransom() already puts a style attr; merge --k into it
-    var fix = function (h) { return h.replace(/<i style="--k:(\d+)" class="(rn[^"]*)" style="/g, '<i class="$2" style="--k:$1;'); };
-    cc.querySelector('.cc-title-rn').innerHTML = T.cc.title.split(' ').map(function (w, wi) { return '<span class="rn-word">' + fix(rk(w, 7 + wi * 11)) + '</span>'; }).join('');
-    document.getElementById('ccTitleText').textContent = T.cc.title;
-    var body = T.cc.lines.map(function (l, li) {
-      if (typeof l === 'string') return '<p>' + l + '</p>';
-      return '<p>' + l.map(function (x, xi) {
-        return typeof x === 'string' ? x : '<span class="rn-word">' + fix(rk(x[0], 100 + li * 17 + xi * 5)) + '</span>';
-      }).join('') + '</p>';
-    }).join('') + '<p class="cc-sign">' + T.cc.sign + '</p>';
-    cc.querySelector('.cc-body').innerHTML = body;
-    document.getElementById('ccText').textContent = ccPlain(T);
-  }
-  function openCC() {
-    if (!cc || !cc.hidden) return;
-    clearTimeout(ccTimer);
-    ccLast = document.activeElement;
-    renderCC(tr());
-    cc.hidden = false;
-    void cc.offsetWidth;
-    cc.classList.add('open');
-    doc.classList.add('cc-lock');
-    var x = cc.querySelector('.cc-x'); if (x) x.focus({ preventScroll: true });
-  }
-  function closeCC() {
-    if (!cc || cc.hidden) return;
-    cc.classList.remove('open');
-    doc.classList.remove('cc-lock');
-    ccTimer = setTimeout(function () { cc.hidden = true; }, 260);
-    if (ccLast && ccLast.focus) ccLast.focus({ preventScroll: true });
-  }
-  if (cc) {
-    cc.addEventListener('click', function (e) {
-      e.stopPropagation();
-      if (e.target.closest('[data-cc-close]')) closeCC();
-    });
-    cc.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { e.preventDefault(); closeCC(); }
-      else if (e.key === 'Tab') { e.preventDefault(); var x = cc.querySelector('.cc-x'); if (x) x.focus(); } // only one focusable control
-    });
-    onLangChange.push(function (T) { if (!cc.hidden) renderCC(T); });
-  }
-  if (thief) {
-    var setThief = function (on) {
-      thief.classList.toggle('open', on);
-      thief.setAttribute('aria-expanded', on ? 'true' : 'false');
-    };
-    thief.addEventListener('click', function (e) {
-      e.stopPropagation();
-      // keyboard activation, or a click on the visible mini card -> full calling card
-      if (e.detail === 0 || e.target.closest('.thief-card')) { setThief(false); openCC(); return; }
-      setThief(!thief.classList.contains('open'));
-      var b = thief.querySelector('.thief-body');
-      b.classList.remove('flick'); void b.offsetWidth; b.classList.add('flick');
-    });
-    document.addEventListener('click', function () { setThief(false); });
-    window.addEventListener('keydown', function (e) { if (e.key === 'Escape') setThief(false); });
-  }
+  setTimeout(function () { boot(0); }, reduce ? 0 : 700);
+  /* ---------- open-to-work widget boot ---------- */
+  setSeek(reduce ? 'seek' : 'learn');
+  if (!reduce) setTimeout(loopSeek, SEEK_MS.learn);
+  placeSeek();
+  window.addEventListener('resize', placeSeek);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeSeek);
 })();

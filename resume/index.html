@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>胡丰 · 简历 — cocofhu</title>
+  <meta name="description" content="胡丰（cocofhu）的简历：腾讯 5 年后端研发，AI 应用后端、Agent 平台与 AI Native 研发效能。">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f6eee6">
+  <link rel="icon" href="../assets/favicon.svg?v=4a65f9ce" type="image/svg+xml">
+  <script>(function(d){var s=location.search,g=function(k){try{return localStorage.getItem(k)}catch(e){}},l=/[?&]lang=(en|zh)\b/.exec(s),t=/[?&]theme=(dark|light)\b/.exec(s);
+    if(/[?&]embed=1\b/.test(s))d.classList.add('embed');
+    l=l?l[1]:g('cocofhu-lang');if(l!=='en'&&l!=='zh')l=/^zh/i.test(navigator.language||'')?'zh':'en';
+    t=t?t[1]:g('cocofhu-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+    d.setAttribute('data-lang',l);d.lang=l==='en'?'en':'zh-CN';d.setAttribute('data-theme',t)})(document.documentElement)</script>
+  <style>
+    @font-face{font-family:"Fredoka";src:url("../assets/fredoka.woff2?v=aba35163") format("woff2");font-weight:300 700;font-display:swap}
+    @font-face{font-family:"Serif ZH";src:url("../assets/serif-zh.woff2?v=13d5d149") format("woff2");font-weight:700;font-display:swap}
+    :root{
+      --ink:#3b2f4a; --ink2:#62586e; --cream:#f6eee6; --paper:#fffdf9; --bar:#f1e8df;
+      --hot:#ff6f91; --pink:#ffd6e2; --pink2:#ff9db5; --purple:#7b61ff; --lav:#e9e3ff; --sun:#ffc94d; --yellow:#ffe8a3;
+      --mint:#6fe3c4; --sky:#6fc9ff; --blue:#d4ecff;
+      --line:rgba(59,47,74,.12); --line2:rgba(59,47,74,.16); --chip:#f6efe5; --dash:rgba(59,47,74,.25); --dot:rgba(59,47,74,.08);
+      --sh:0 0 0 1px rgba(59,47,74,.10),0 1px 0 rgba(59,47,74,.06),0 28px 60px -28px rgba(43,32,56,.5);
+      --f-en:"Fredoka","Nunito",ui-rounded,system-ui,sans-serif;
+      --f-zh:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+      --f-serif:"Serif ZH","Noto Serif SC","Source Han Serif SC","Songti SC","STSong",Georgia,serif;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    a{color:inherit}
+    body{margin:0;color:var(--ink);min-height:100vh;
+      background:radial-gradient(circle at 15% 10%,rgba(255,182,204,.5) 0,transparent 36%),radial-gradient(circle at 90% 60%,rgba(196,182,255,.5) 0,transparent 40%),var(--cream);background-attachment:fixed}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(var(--dot) 1.2px,transparent 1.7px) 0 0/22px 22px}
+    .cat{display:block;width:100%;height:100%;overflow:visible}
+    .cat .k{stroke:#3b2f4a;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+    .cat *{transform-box:fill-box}
+    .c-float{animation:c-float 2.6s ease-in-out infinite;transform-origin:50% 100%}
+    .c-eye{transform-origin:center;animation:c-blink 4.2s infinite}
+    .c-tail{transform-box:view-box;transform-origin:139px 150px;animation:c-wig 1.3s ease-in-out infinite}
+    @keyframes c-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9%)}}
+    @keyframes c-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+    @keyframes c-wig{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}}
+  </style>
+  <style>
+    html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{font-family:var(--f-zh);font-size:15px;line-height:1.8}
+    b,strong{font-weight:700}
+    a{text-decoration:none}
+    .n{font-weight:700;background:linear-gradient(transparent 68%,var(--yellow) 68%);padding:0 1px}
+    code{font:600 .9em var(--f-en);background:var(--lav);border-radius:6px;padding:1px 6px}
+    .wrap{max-width:960px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+
+    /* menubar */
+    .r-mb{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;height:34px;padding:0 14px;margin-bottom:28px;
+      background:rgba(255,253,249,.62);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 var(--line);font:600 13px/1 var(--f-en),var(--f-zh)}
+    .r-brand{display:flex;align-items:center;gap:6px;font-size:14px}
+    .r-brand-cat{width:22px;height:22px;display:block}
+    .r-nav{display:flex;align-items:center;gap:2px}
+    .r-nav a{padding:6px 10px;border-radius:6px}
+    .r-nav a:hover{background:rgba(59,47,74,.08)}
+    .r-btn{margin-left:8px;font:600 12.5px/1 var(--f-en),var(--f-zh);cursor:pointer;color:var(--paper);background:var(--ink);border:0;border-radius:7px;padding:7px 12px}
+    .r-btn:hover{background:var(--purple);color:#fff}
+    .r-ico{display:grid;place-items:center;min-width:30px;height:26px;padding:0 6px;border:0;border-radius:6px;background:none;color:inherit;cursor:pointer;font:700 12px/1 var(--f-en),var(--f-zh)}
+    .r-ico:hover{background:rgba(59,47,74,.08)}
+    .r-ico svg{width:16px;height:16px;fill:currentColor}
+    .r-ico .i-sun{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+    .r-ico .i-sun circle{fill:currentColor;stroke:none}
+    .r-ico .i-sun,[data-theme="dark"] .r-ico .i-moon{display:none}
+    [data-theme="dark"] .r-ico .i-sun{display:block}
+    html[data-lang="en"] [data-l="zh"],html:not([data-lang="en"]) [data-l="en"]{display:none !important}
+    html[data-lang="en"] body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,var(--f-zh);line-height:1.7}
+    html[data-lang="en"] .r-name{letter-spacing:.01em}
+    html[data-lang="en"] .r-h2 b{letter-spacing:.02em}
+    html[data-lang="en"] .r-skills{grid-template-columns:112px 1fr}
+    html[data-lang="en"] .r-role{font-family:inherit}
+
+    /* document window */
+    .r-tb{position:relative;display:flex;align-items:center;height:40px;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line)}
+    .r-lights{display:flex;gap:7px}
+    .r-lights i{width:12px;height:12px;border-radius:50%;background:#ff6b6b}
+    .r-lights i:nth-child(2){background:#ffc94d}.r-lights i:nth-child(3){background:#4fd18b}
+    .r-tb b{position:absolute;left:0;right:0;text-align:center;font:600 12.5px/40px var(--f-en),var(--f-zh);color:var(--ink2);pointer-events:none}
+    .r-tb a{margin-left:auto;position:relative;font:600 12px/1 var(--f-en),var(--f-zh);color:var(--ink2);padding:6px 10px;border-radius:7px}
+    .r-tb a:hover{background:rgba(59,47,74,.08)}
+    .r-doc{padding:clamp(24px,4vw,44px) clamp(20px,4.5vw,52px)}
+
+    /* letterhead */
+    .r-sheet{background:var(--paper);border-radius:16px;box-shadow:var(--sh);overflow:hidden;margin-bottom:40px}
+    .r-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:22px;border-bottom:1.5px solid var(--ink)}
+    .r-kicker{margin:0 0 10px;font:700 12px/1 var(--f-en);letter-spacing:.28em;color:var(--hot)}
+    .r-name{margin:0;font:700 clamp(34px,5vw,46px)/1.05 var(--f-serif);letter-spacing:.06em}
+    .r-name small{margin-left:12px;font:600 clamp(16px,2vw,19px)/1 var(--f-en);letter-spacing:0;opacity:.55}
+    .r-role{margin:12px 0 0;font:700 16px/1.5 var(--f-zh);color:var(--hot)}
+    .r-contact{list-style:none;margin:0;padding:0;text-align:right;font:500 14px/1.9 var(--f-en),var(--f-zh)}
+    .r-contact a{border-bottom:1.5px solid transparent;transition:border-color .2s}
+    .r-contact a:hover{border-color:var(--ink)}
+    .r-contact span{opacity:.7}
+
+    .r-summary{margin:22px 0 0}
+
+    .r-stats{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line2);border-radius:16px;overflow:hidden}
+    .r-stats li{padding:14px 14px 12px;border-left:2px dashed var(--dash);position:relative}
+    .r-stats li:first-child{border-left:0}
+    .r-stats li::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--t)}
+    .r-stats b{display:block;font:700 24px/1.15 var(--f-en),var(--f-zh)}
+    .r-stats span{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;opacity:.75}
+
+    /* sections */
+    .r-sec{margin-top:40px}
+    .r-h2{display:flex;align-items:baseline;gap:12px;margin:0 0 18px}
+    .r-h2 b{font:700 21px/1 var(--f-serif);letter-spacing:.08em;white-space:nowrap}
+    .r-h2 em{font:700 11px/1 var(--f-en);font-style:normal;letter-spacing:.24em;color:var(--hot);white-space:nowrap}
+    .r-h2 i{flex:1;align-self:center;border-top:1px solid var(--line2)}
+
+    .r-skills{display:grid;grid-template-columns:110px 1fr;gap:10px 18px;margin:0}
+    .r-skills dt{font:700 13px/1 var(--f-en),var(--f-zh);padding:6px 10px;border-radius:8px;background:var(--t);align-self:start;text-align:center}
+    .r-skills dd{margin:0;font-size:14.5px}
+
+    .r-org{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+    .r-org h3{margin:0;font:800 17px/1.3 var(--f-zh)}
+    .r-org h3 small{margin-left:10px;font-weight:500;font-size:14px;opacity:.7}
+    .r-when{font:600 13px/1 var(--f-en);letter-spacing:.06em;opacity:.7;white-space:nowrap}
+
+    .r-proj{margin-top:20px;padding:18px 22px 18px 24px;border:1px solid var(--line);border-radius:18px;position:relative;overflow:hidden;break-inside:avoid}
+    .r-proj::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--t)}
+    .r-proj-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+    .r-proj h4{margin:0;font:700 17px/1.4 var(--f-serif)}
+    .r-proj h4 a:hover{color:var(--purple)}
+    .r-ctx{margin:6px 0 0;font-size:14px;line-height:1.75;opacity:.8}
+    .r-stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+    .r-stack span{font:600 11.5px/1 var(--f-en),var(--f-zh);padding:5px 9px;border-radius:6px;background:var(--chip);color:var(--ink2)}
+
+    .r-pts{list-style:none;margin:14px 0 0;padding:0}
+    .r-pts li{position:relative;padding-left:20px;margin-top:9px}
+    .r-pts li::before{content:"";position:absolute;left:3px;top:.7em;width:7px;height:7px;border-radius:2px;background:var(--ink);transform:rotate(45deg)}
+    .r-pts a{border-bottom:1.5px solid rgba(59,47,74,.35)}
+    .r-pts a:hover{border-color:var(--ink)}
+    .r-badge{display:inline-block;margin:0 4px;font:700 11px/1 var(--f-zh);padding:3px 7px;border-radius:6px;color:#fff;background:var(--hot);vertical-align:2px}
+
+    .r-oss{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+    .r-oss a{display:block;padding:12px 16px;border:1px solid var(--line);border-radius:14px;transition:background .2s}
+    .r-oss a:hover{background:var(--cream)}
+    .r-oss b{font:700 15px/1.3 var(--f-en)}
+    .r-oss b em{margin-left:8px;font:600 11px/1 var(--f-en);font-style:normal;opacity:.6}
+    .r-oss small{display:block;margin-top:3px;font-size:13px;line-height:1.6;opacity:.8}
+
+    .r-patents{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+    .r-patents li{counter-increment:p;position:relative;padding-left:36px;font-size:14px;line-height:1.6;font-weight:700}
+    .r-patents li::before{content:counter(p,decimal-leading-zero);position:absolute;left:0;top:1px;font:700 15px/1.3 var(--f-en);color:var(--hot)}
+    .r-patents li span{display:block;font-weight:400;font-size:12.5px;opacity:.65}
+
+    .r-edu{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+    .r-foot{max-width:960px;margin:0 auto;padding:0 clamp(16px,4vw,32px) 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 13px/1.6 var(--f-en),var(--f-zh);opacity:.6}
+    .r-foot a:hover{text-decoration:underline}
+
+    @media (max-width:760px){
+      .r-nav .r-link{display:none}
+      .r-head{flex-direction:column;align-items:flex-start}
+      .r-contact{text-align:left}
+      .r-stats{grid-template-columns:repeat(2,1fr)}
+      .r-stats li{border-left:0;border-top:2px dashed var(--dash)}
+      .r-stats li:nth-child(even){border-left:2px dashed var(--dash)}
+      .r-stats li:nth-child(-n+2){border-top:0}
+      .r-skills{grid-template-columns:1fr;gap:6px}
+      .r-skills dt{justify-self:start}
+      .r-skills dd{margin-bottom:8px}
+      .r-proj{padding:16px 16px 16px 20px}
+      .r-proj-top,.r-edu{flex-direction:column;gap:4px}
+      .r-oss,.r-patents{grid-template-columns:1fr}
+    }
+
+    .embed body{background:var(--paper)}
+    .embed{scrollbar-width:thin;scrollbar-color:rgba(59,47,74,.28) transparent}
+    .embed ::-webkit-scrollbar{width:10px}
+    .embed ::-webkit-scrollbar-thumb{background:rgba(59,47,74,.25);border-radius:99px;border:3px solid transparent;background-clip:padding-box}
+    .embed body::before,.embed .r-mb,.embed .r-foot,.embed .r-tb{display:none}
+    .embed .wrap{max-width:none;padding:0}
+    .embed .r-sheet{border-radius:0;box-shadow:none;margin:0}
+
+    @media screen{
+      html[data-theme="dark"]{color-scheme:dark;
+        --ink:#ece6f5; --ink2:#b5abc4; --cream:#15111b; --paper:#211b2a; --bar:#2a2334;
+        --lav:#3a3150; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.12);
+        --chip:#2e2638; --dash:rgba(255,255,255,.16); --dot:rgba(255,255,255,.06);
+        --sh:0 0 0 1px rgba(255,255,255,.07),0 28px 60px -24px rgba(0,0,0,.85)}
+      html[data-theme="dark"] body{background:radial-gradient(circle at 15% 10%,rgba(255,111,145,.14) 0,transparent 36%),radial-gradient(circle at 90% 60%,rgba(123,97,255,.2) 0,transparent 40%),var(--cream);background-attachment:fixed}
+      html[data-theme="dark"].embed body{background:var(--paper)}
+      html[data-theme="dark"] .r-mb{background:rgba(26,21,33,.72)}
+      html[data-theme="dark"] .r-nav a:hover,html[data-theme="dark"] .r-tb a:hover,html[data-theme="dark"] .r-ico:hover{background:rgba(255,255,255,.08)}
+      html[data-theme="dark"] .r-head{border-color:rgba(255,255,255,.5)}
+      html[data-theme="dark"] .n{background:linear-gradient(transparent 66%,rgba(255,201,77,.32) 66%)}
+      html[data-theme="dark"] .r-skills dt{background:color-mix(in srgb,var(--t) 20%,transparent);color:var(--t)}
+      html[data-theme="dark"] .r-pts a{border-color:rgba(255,255,255,.3)}
+      html[data-theme="dark"] .r-proj h4 a:hover{color:#a995ff}
+      html[data-theme="dark"].embed{scrollbar-color:rgba(255,255,255,.2) transparent}
+      html[data-theme="dark"].embed ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18)}
+    }
+
+    @page{size:A4;margin:11mm 12mm;@bottom-right{content:counter(page) " / " counter(pages);font:9px "Fredoka",sans-serif;color:#8a8199}}
+    @media print{
+      html,body{background:#fff;font-size:10.5px;line-height:1.6}
+      .r-mb,.r-foot,.r-tb{display:none}
+      body::before{display:none}
+      .r-doc{padding:0}
+      .wrap{max-width:none;padding:0}
+      .r-sheet{border:0;box-shadow:none;border-radius:0;padding:0;margin:0;background:none}
+      .r-head{padding-bottom:10px}
+      .r-name{font-size:28px}
+      .r-role{margin-top:6px;font-size:13px}
+      .r-contact{font-size:11px;line-height:1.7}
+      .r-summary,.r-stats{margin-top:10px}
+      .r-stats li{padding:8px 10px 7px}
+      .r-stats b{font-size:16px}
+      .r-stats span{font-size:9.5px}
+      .r-sec{margin-top:16px}
+      .r-h2{margin-bottom:8px}
+      .r-h2 b{font-size:14px}
+      .r-skills{gap:5px 12px;grid-template-columns:80px 1fr}
+      .r-skills dt{font-size:10px;padding:3px 6px}
+      .r-skills dd{font-size:10.5px}
+      .r-org h3{font-size:13px}
+      .r-proj{margin-top:10px;padding:10px 14px 10px 16px;border-radius:12px}
+      .r-proj::before{width:4px}
+      .r-proj h4{font-size:12.5px}
+      .r-ctx{font-size:10px}
+      .r-stack{margin-top:5px}
+      .r-stack span{font-size:9px;padding:3px 6px}
+      .r-pts{margin-top:7px}
+      .r-pts li{margin-top:4px;padding-left:15px}
+      .r-oss{gap:6px}
+      .r-oss a{padding:6px 10px}
+      .r-oss b{font-size:11.5px}
+      .r-oss small{font-size:9.5px}
+      .r-patents{gap:5px 16px}
+      .r-patents li{font-size:10.5px;padding-left:26px}
+      .r-patents li::before{font-size:11px}
+      .r-patents li span{font-size:9.5px}
+      .r-org{margin-bottom:2px}
+      .r-org h3 small{font-size:11px}
+      .r-when{font-size:10px;letter-spacing:.02em}
+      .r-h2 em{font-size:8.5px;letter-spacing:.14em}
+      .r-kicker{font-size:9px;letter-spacing:.18em;margin-bottom:6px}
+      .r-badge{font-size:8.5px;padding:2px 5px;vertical-align:1px}
+      .r-pts li::before{width:5px;height:5px;top:.72em}
+      .r-proj-top{gap:10px}
+      code{font-size:.88em;padding:0 4px}
+      .r-oss b em{font-size:9px}
+      a{color:inherit}
+      html[data-lang="en"] body{font-size:9.7px;line-height:1.42}
+      html[data-lang="en"] .r-skills{grid-template-columns:72px 1fr}
+      html[data-lang="en"] .r-skills dd{font-size:9.7px}
+      html[data-lang="en"] .r-ctx{font-size:9.4px}
+      html[data-lang="en"] .r-pts li{margin-top:3px}
+      html[data-lang="en"] .r-proj{margin-top:8px;padding:8px 12px 8px 14px}
+      html[data-lang="en"] .r-sec{margin-top:13px}
+      html[data-lang="en"] .r-patents li{font-size:9.8px}
+    }
+  </style>
+</head>
+<body>
+  <header class="r-mb">
+    <a class="r-brand" href="../" aria-label="回到 cocofhu 主页"><span class="r-brand-cat"><svg class="cat cat--yume" viewBox="48 46 132 124" aria-hidden="true" focusable="false"><g class="c-float"><g class="c-squash"><g class="c-tail"><path d="M139 150 C155 151 165 140 165 123 C165 115 162 109 158 106" fill="none" stroke="#fffdf9" stroke-width="9" stroke-linecap="round"/><path class="k" d="M139 150 C155 151 165 140 165 123 C165 115 162 109 158 106" fill="none"/></g><path class="k" d="M58 160 C55 136 55 108 59 90 C60 80 62 69 64 61 Q66 55 70 59 L84 74 Q100 68 116 74 L130 59 Q134 55 136 61 C138 69 140 80 141 90 C145 108 145 136 142 160 C139.5 165.5 132.5 165.5 130 160 C127.5 155.5 120.5 155.5 118 160 C115.5 165.5 108.5 165.5 106 160 C103.5 155.5 96.5 155.5 94 160 C91.5 165.5 84.5 165.5 82 160 C79.5 155.5 72.5 155.5 70 160 C67.5 165.5 60.5 165.5 58 160Z" fill="#e9e3ff"/><g class="c-eyes"><g class="c-eye"><ellipse cx="84" cy="110" rx="6" ry="8" fill="#3b2f4a"/></g><g class="c-eye"><ellipse cx="116" cy="110" rx="6" ry="8" fill="#3b2f4a"/></g></g><path class="k" d="M92 124 Q96 130 100 124 Q104 130 108 124" fill="none"/><g class="c-blush"><circle cx="74" cy="126" r="6" fill="#ff9db5" opacity=".85"/><circle cx="126" cy="126" r="6" fill="#ff9db5" opacity=".85"/></g></g></g></svg></span><b>cocofhu</b></a>
+    <nav class="r-nav" aria-label="页面导航">
+      <a class="r-link" href="../"><span data-l="zh">主页</span><span data-l="en">Home</span></a>
+      <a class="r-link" href="#exp" data-l="zh">经历</a><a class="r-link" href="#en-exp" data-l="en">Experience</a>
+      <a class="r-link" href="#oss" data-l="zh">开源</a><a class="r-link" href="#en-oss" data-l="en">Open source</a>
+      <button type="button" class="r-ico" id="rLang" aria-label="切换语言 / Switch language"><span data-l="zh">EN</span><span data-l="en">中</span></button>
+      <button type="button" class="r-ico" id="rTheme" aria-label="切换深色 / 浅色 · Toggle theme"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+      <button type="button" class="r-btn" onclick="window.print()"><span data-l="zh">导出 PDF</span><span data-l="en">Export PDF</span></button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <article class="r-sheet">
+      <div class="r-tb"><span class="r-lights" aria-hidden="true"><i></i><i></i><i></i></span><b><span data-l="zh">简历.pdf</span><span data-l="en">resume.pdf</span></b><a href="../"><span data-l="zh">← 回到桌面</span><span data-l="en">← Back to desktop</span></a></div>
+      <div class="r-doc" data-l="zh" lang="zh-CN">
+      <header class="r-head">
+        <div>
+          <p class="r-kicker">RESUME</p>
+          <h1 class="r-name">胡丰<small>@cocofhu</small></h1>
+          <p class="r-role">AI 应用后端开发 · Agent 平台 / AI Native 研发效能</p>
+        </div>
+        <ul class="r-contact">
+          <li><a href="mailto:cocofhu@outlook.com">cocofhu@outlook.com</a></li>
+          <li><a href="https://github.com/cocofhu" target="_blank" rel="noopener">github.com/cocofhu</a> <span>·</span> <a href="https://cocofhu.com">cocofhu.com</a></li>
+          <li><span>湖南师范大学 · 计算机科学与技术 · 本科</span></li>
+        </ul>
+      </header>
+
+      <p class="r-summary">腾讯 5 年后端研发。前 4 年负责腾讯云 HTTPDNS / Public DNS 控制面与大数据统计，做过 PB 级日志查询引擎和随机子域名攻击防护；2025 年起转向 AI 工程，支援腾讯元宝后，现负责 AI Skills 社区 <b>SkillHub</b> 的搜索、Skill 评测与告警治理，主导腾讯开源 AI Native 研发平台 <b>LoopForge</b> 的开源运营与宣发；业余独立开发自托管的云端 Coding Agent 基础设施 <b>Grasp</b>。</p>
+
+      <ul class="r-stats">
+        <li style="--t:var(--pink2)"><b>10×</b><span>Skill 评测提速<br>10 min → 1 min</span></li>
+        <li style="--t:#5fd3bc"><b>30+</b><span>巡检 Agent 主动<br>闭环线上问题</span></li>
+        <li style="--t:var(--sun)"><b>百万级</b><span>日志查询系统<br>年省成本</span></li>
+        <li style="--t:var(--hot)"><b>6.3k★</b><span>LoopForge<br>主导开源运营</span></li>
+        <li style="--t:var(--sky)"><b>353★</b><span>Grasp<br>独立开源作者</span></li>
+        <li style="--t:var(--purple)"><b>7 项</b><span>发明专利<br>Agent · 大数据</span></li>
+      </ul>
+
+      <section class="r-sec" id="skills">
+        <h2 class="r-h2"><b>专业技能</b><em>SKILLS</em><i></i></h2>
+        <dl class="r-skills">
+          <dt style="--t:var(--pink)">AI / Agent</dt>
+          <dd>Multi-Agent 编排（ReAct、Planner、A2A）、MCP / ACP 协议、E2B 沙箱隔离、Agent 评测、Source Code RAG；集成 Claude Code、Codex、Cursor 等 Coding Agent CLI</dd>
+          <dt style="--t:var(--mint)">语言</dt>
+          <dd><b>Go</b>（主力，Agent 平台与高并发服务）、Scala（Spark 计算）、PHP（云产品控制面）、TypeScript / Vue 3</dd>
+          <dt style="--t:var(--yellow)">数据与存储</dt>
+          <dd>MySQL（慢 SQL 调优、限流）、Redis、ClickHouse、向量数据库、Apache Spark、Apache Calcite、对象存储 / ES / 日志服务</dd>
+          <dt style="--t:var(--blue)">工程化</dt>
+          <dd>Docker / Compose、Kubernetes / Helm、CI 质量门禁（覆盖率、E2E、压测基线）、Sidecar 治理、监控告警</dd>
+        </dl>
+      </section>
+
+      <section class="r-sec" id="exp">
+        <h2 class="r-h2"><b>工作经历</b><em>EXPERIENCE</em><i></i></h2>
+        <div class="r-org">
+          <h3>腾讯 · 腾讯云<small>后端开发工程师（校招）</small></h3>
+          <span class="r-when">2021.07 – 至今</span>
+        </div>
+
+        <div class="r-proj" style="--t:var(--pink2)">
+          <div class="r-proj-top"><h4>SkillHub AI Skills 社区 × LoopForge 研发平台</h4><span class="r-when">2026.01 – 至今</span></div>
+          <p class="r-ctx">SkillHub（skillhub.cn）是面向中国用户的 AI Skills 社区：收录 13 万+ Skills，月下载量千万级，服务数千家企业。负责核心搜索后端、Skill 评测、告警治理与测试环境，主导 LoopForge 开源运营与 SkillHub 官方开源。</p>
+          <div class="r-stack"><span>Go</span><span>MySQL</span><span>Redis</span><span>向量检索</span><span>E2B</span><span>ACP / MCP</span><span>Docker</span><span>K8s</span></div>
+          <ul class="r-pts">
+            <li><b>Skill 评测体系</b><span class="r-badge">专利</span>：定义 TRACE 五维评测标准（可信、可靠、适应、规范、有效），评分回流到搜索召回排序。调度上用 Discover → 任务队列 → 无状态 Worker 异步解耦；Skill 包解压到内存 VFS 供 Agent 只读探查，杜绝磁盘 I/O 与路径穿越；先共享加载上下文，再由 5 个 ReAct Agent 并行评测各维度，单个 Skill 评测耗时从约 10 分钟降到<span class="n">约 1 分钟</span>。</li>
+            <li><b>执行评测沙箱</b>：基于 E2B 设计双层沙箱，外层按租户强隔离，内层每个用例一个短生命周期环境，文件、网络（仅白名单出站）、依赖三层隔离，凭据不进入沙箱进程；SandboxGateway 经 ACP over WebSocket 驱动 Agent，以对象存储只读挂载替代打镜像，沙箱就绪从分钟级降到<span class="n">秒级</span>。</li>
+            <li><b>测试环境与质量门禁</b>：搭建前后端一键部署测试环境（Docker Compose 动态端口编排 + 确定性 <code>init.sql</code> 测试数据），构建到全量 E2E 从 20+ 分钟缩短到<span class="n">约 5 分钟</span>；参与建设 MR 阻断门禁（增量行覆盖率 ≥ 80%、多 Agent 专项审查、E2E 后压测并与 SQL 诊断基线对比），提前拦截<span class="n">20+ 起</span>性能劣化。</li>
+            <li><b>告警治理与自动修复闭环</b>：用巡检 Agent 替代高噪音的固定阈值告警，关联分析错误日志尖峰、接口耗时劣化与慢 SQL / 死锁，持续劣化自动建单，交由 LoopForge 缺陷修复流程定位根因、改码补测、通过全部门禁后产出交付包供人工验收。主动发现并闭环<span class="n">30+ 起</span>线上问题，团队数百个 MR 交付期间<span class="n">线上事故为 0</span>。</li>
+            <li><b>LoopForge 开源运营</b>：主导 <a href="https://github.com/Tencent/LoopForge" target="_blank" rel="noopener">Tencent/LoopForge</a>（<span class="n">6.3k★ / 882 forks</span>）的开源运营，承担约<span class="n"> 90% </span>的宣发与直播宣讲；同时是项目 Top 3 代码贡献者，负责 Docker 沙箱中的 Codex / Claude Code 适配、镜像源择优拉取与同步 CI、一键安装脚本与版本发布。</li>
+            <li><b>开源与布道</b>：<a href="https://github.com/Tencent/skillhub" target="_blank" rel="noopener">Tencent/skillhub</a> 核心作者（Open API 文档与示例、官方 Skills、DeepSeek Harness 插件）；围绕 CloudUse 做直播、写公众号文章，并作为毕业生代表在公司峰会分享。</li>
+          </ul>
+        </div>
+
+        <div class="r-proj" style="--t:var(--purple)">
+          <div class="r-proj-top"><h4>腾讯元宝 AI 任务 · AI 提效探索</h4><span class="r-when">2025.07 – 2026.01</span></div>
+          <div class="r-stack"><span>A2A Multi-Agent</span><span>MCP</span><span>Source Code RAG</span><span>日志服务</span></div>
+          <ul class="r-pts">
+            <li><b>支援腾讯元宝</b>：紧急支援，负责「AI 任务」功能的后端研发，按期交付并获元宝团队专项认可。</li>
+            <li><b>多级 Agent 链路诊断</b><span class="r-badge">专利</span>：AI 应用调用链分支动态多变，跨团队排障只能逐层追问。设计 A2A 分层架构：入口 Agent 识别意图，Master Agent 用 Planner + ReAct 拆解任务，并行调度部署在各下游服务旁的 RPC Sub-Agent 采集链路片段；融合 MCP 工具、日志中心、源码 RAG 与业务知识库，自动重建调用链并输出根因报告。</li>
+            <li><b>MCP 平台与 AI 落地</b>：主导一站式 MCP 平台开发，孵化开源项目 <code>mcp-adapter</code>（HTTP API 零代码转 MCP Tool）；推动轻量云 AI 助手接入 DNSPod，结合 CodeBuddy 落地故障智能排障，并输出接入指引与技术文章。</li>
+          </ul>
+        </div>
+
+        <div class="r-proj" style="--t:var(--sky)">
+          <div class="r-proj-top"><h4>腾讯云 HTTPDNS / Public DNS · 控制面与大数据</h4><span class="r-when">2021.07 – 2025.06</span></div>
+          <p class="r-ctx">校招入职，成长为后端控制面与大数据统计模块 Owner，支撑日均万亿级 DNS 解析的日志检索、计费统计、抗攻击与高可用。</p>
+          <div class="r-stack"><span>PHP</span><span>Scala</span><span>Spark</span><span>ClickHouse</span><span>Apache Calcite</span><span>MySQL</span><span>对象存储</span></div>
+          <ul class="r-pts">
+            <li><b>PB 级 DNS 日志查询引擎</b><span class="r-badge">3 项专利</span>：从 0 到 1 设计冷热分离方案——热域名按天聚合入 ClickHouse；冷数据按子域名排序切成 2,000 个有序块存对象存储并建 Min/Max 索引，查询时二分定位，只把命中块交给 Spark 扫描；配合 5 分钟分片谓词下推、DNS 专用 UDF，小查询经 Calcite 本地执行绕开 Spark 冷启动。支撑线上业务实现<span class="n">秒级查询</span>，较预期<span class="n">年省成本百万级</span>；累计处理近千个查询任务、节省数百开发小时。后封装为 MCP 工具，支持自然语言生成 SparkSQL 异步分析。</li>
+            <li><b>随机子域名攻击防护</b><span class="r-badge">专利</span>：DGA / Water Torture 攻击导致日志存储暴涨、正则匹配性能差。在 Spark 实时 + 批处理两级过滤链路中设计倒序层级压缩 Trie：域名反转把泛域名匹配变成前缀匹配，按租户隔离规则树，经 Spark 广播分发，以 O(n) 最长通配符匹配替代正则。长域名匹配耗时<span class="n">−70%</span>，内存<span class="n">−40%+</span>，集群网络传输<span class="n">−90%</span>；配套告警策略、人工防御与故障预案。</li>
+            <li><b>计费一致性与成本</b>：接入计量付费包、后付费与 0 元计费项，解决计费与统计数据口径不一致；梳理全部 Spark 任务并补齐异常监控；优化数仓脚本<span class="n">月省数万元</span>，日志捞取速度<span class="n">提升 100%</span>。</li>
+            <li><b>稳定性治理</b>：完成 CDB 与北极星全量 Sidecar 改造、SQL 风险清零与 SQL 限流；设计故障受损用户自动导出方案并推广到其他业务；主导合规治理专项。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="r-sec" id="oss">
+        <h2 class="r-h2"><b>开源项目</b><em>OPEN SOURCE</em><i></i></h2>
+        <div class="r-proj" style="--t:var(--sun);margin-top:0">
+          <div class="r-proj-top"><h4><a href="https://github.com/cocofhu/grasp" target="_blank" rel="noopener">Grasp</a> — 自托管的云端 Coding Agent 基础设施 · 独立作者</h4><span class="r-when">353★ · 34 forks · MIT</span></div>
+          <p class="r-ctx">让 Coding Agent 在自己的云上运行：每个 Agent 拥有独立的云端工作区，写代码、跑测试，人随时接手。2026.07 开源，4 个月发布 48 个版本，个人提交 1,300+ commits，上榜 Trendshift Go 日榜。<a href="https://www.approving-ai.com/" target="_blank" rel="noopener">approving-ai.com</a></p>
+          <div class="r-stack"><span>Go 1.26</span><span>Vue 3</span><span>E2B / K8s / Docker</span><span>ACP / MCP</span><span>SSH 网关</span><span>VNC</span><span>SQLite / PostgreSQL</span></div>
+          <ul class="r-pts">
+            <li><b>沙箱控制面</b>：独立的 sandbox-gateway 统一编排 E2B（模板启动、快照暂停与恢复）、Kubernetes（Pod + PVC，停止后卷归档到 S3 并释放 PVC）、Docker 以及经兼容网关接入的公有云沙箱；统一空闲回收、唤醒恢复与容量上限，E2B 空闲时归还客户机内存；工作区滚动备份、按版本恢复。</li>
+            <li><b>云端工作区与人工接手</b>：每个沙箱自带云电脑桌面（Go 实现的 vnc-ws，支持声音与本地剪贴板粘贴）和桌面 MCP，Agent 可以直接操作图形界面；内置 SSH 网关，开发者用本地 IDE 接手同一份代码；应用预览经子域名代理对外暴露，可在运行中的页面上标注要改的位置回传给 Agent；工作区改动以语法高亮 diff 审阅。</li>
+            <li><b>多 Agent 运行时</b>：沙箱内经 ACP bridge 适配 18 种编程工具（Codex、Claude Code、Cursor、CodeBuddy、Kimi Code 等），统一实现运行中插话（steer）、断线续接、常驻连接与上下文交接；凭据按仓库存储、按次注入，不进入服务进程环境；按模型统计 Token 用量与成本。</li>
+            <li><b>可视化工作流</b>：另提供 FSM 画布编排「澄清 → 实现 → 测试评审 → 人工关口 → PR」，节点共享同一沙箱，失败与回滚沿显式边流转，人工关口支持免登录一次性评审链接。</li>
+          </ul>
+        </div>
+        <div class="r-oss">
+          <a href="https://github.com/cocofhu/anime-find" target="_blank" rel="noopener"><b>anime-find<em>174★ · TypeScript</em></b><small>DeepSeek Harness 社区插件：多源聚合检索、对话内卡片渲染，含 CI 与 npm 发布</small></a>
+          <a href="https://github.com/cocofhu/mcp-adapter" target="_blank" rel="noopener"><b>mcp-adapter<em>Go</em></b><small>零代码把 HTTP API 转成 MCP Tool 的网关，自带类型系统与可视化配置</small></a>
+          <a href="https://github.com/cocofhu/dsh-aio-agent" target="_blank" rel="noopener"><b>dsh-aio-agent<em>TypeScript</em></b><small>DeepSeek Harness 插件，以 JSON Stream / ACP 统一驱动 6 种 Coding Agent</small></a>
+          <a href="https://github.com/cocofhu/dsh-testsuite" target="_blank" rel="noopener"><b>dsh-testsuite<em>Go</em></b><small>插件在线测试环境控制面，兼容 Docker 与 Kubernetes 双运行时</small></a>
+        </div>
+      </section>
+
+      <section class="r-sec" id="patents">
+        <h2 class="r-h2"><b>发明专利</b><em>PATENTS</em><i></i></h2>
+        <ol class="r-patents">
+          <li>Agent Skill 分层评测方法<span>Agent · 评测</span></li>
+          <li>多级 Agent 日志链路分析方法<span>Agent · 可观测</span></li>
+          <li>基于 MCP 的日志查询分析方法<span>MCP · 大数据</span></li>
+          <li>域名防护拦截方法及系统<span>DNS · 安全</span></li>
+          <li>DNS 日志高效查询方法<span>DNS · 大数据</span></li>
+          <li>SQL 查询云上日志的方法<span>SQL · 日志</span></li>
+          <li>基于 MySQL 协议的数据运维工具<span>MySQL · 数据运维</span></li>
+        </ol>
+      </section>
+
+      <section class="r-sec" id="edu">
+        <h2 class="r-h2"><b>教育背景</b><em>EDUCATION</em><i></i></h2>
+        <div class="r-edu">
+          <span><b>湖南师范大学</b> · 计算机科学与技术 · 本科</span>
+          <span class="r-when">2017.09 – 2021.06</span>
+        </div>
+      </section>
+      </div>
+      <div class="r-doc" data-l="en" lang="en">
+      <header class="r-head">
+        <div>
+          <p class="r-kicker">RESUME</p>
+          <h1 class="r-name">Feng Hu<small>@cocofhu</small></h1>
+          <p class="r-role">AI Backend · Agent Platforms · AI-Native Developer Productivity</p>
+        </div>
+        <ul class="r-contact">
+          <li><a href="mailto:cocofhu@outlook.com">cocofhu@outlook.com</a></li>
+          <li><a href="https://github.com/cocofhu" target="_blank" rel="noopener">github.com/cocofhu</a> <span>·</span> <a href="https://cocofhu.com">cocofhu.com</a></li>
+          <li><span>Hunan Normal University · B.S. Computer Science</span></li>
+        </ul>
+      </header>
+
+      <p class="r-summary">Backend engineer with 5 years at Tencent. Spent four years on the control plane and big-data analytics of Tencent Cloud HTTPDNS / Public DNS, building a PB-scale log query engine and random-subdomain attack defense. Moved into AI engineering in 2025: after supporting Tencent Yuanbao, I now own search, skill evaluation and alerting for the AI Skills community <b>SkillHub</b>, and lead open-source operations and promotion for Tencent's AI-native dev platform <b>LoopForge</b>. On the side I build <b>Grasp</b>, self-hosted cloud infrastructure for coding agents, as its solo author.</p>
+
+      <ul class="r-stats">
+        <li style="--t:var(--pink2)"><b>10×</b><span>Faster skill evals<br>10 min → 1 min</span></li>
+        <li style="--t:#5fd3bc"><b>30+</b><span>Prod issues fixed<br>by patrol agents</span></li>
+        <li style="--t:var(--sun)"><b>¥1M-scale</b><span>Saved per year<br>log query engine</span></li>
+        <li style="--t:var(--hot)"><b>6.3k★</b><span>LoopForge<br>open-source lead</span></li>
+        <li style="--t:var(--sky)"><b>353★</b><span>Grasp<br>solo author</span></li>
+        <li style="--t:var(--purple)"><b>7</b><span>Patents<br>agents · big data</span></li>
+      </ul>
+
+      <section class="r-sec" id="en-skills">
+        <h2 class="r-h2"><b>Skills</b><i></i></h2>
+        <dl class="r-skills">
+          <dt style="--t:var(--pink)">AI / Agent</dt>
+          <dd>Multi-agent orchestration (ReAct, Planner, A2A), MCP / ACP, E2B sandbox isolation, agent evaluation, source-code RAG; integrating coding-agent CLIs such as Claude Code, Codex and Cursor</dd>
+          <dt style="--t:var(--mint)">Languages</dt>
+          <dd><b>Go</b> (primary: agent platforms, high-concurrency services), Scala (Spark), PHP (cloud control plane), TypeScript / Vue 3</dd>
+          <dt style="--t:var(--yellow)">Data</dt>
+          <dd>MySQL (slow-query tuning, throttling), Redis, ClickHouse, vector databases, Apache Spark, Apache Calcite, object storage / Elasticsearch / log services</dd>
+          <dt style="--t:var(--blue)">Engineering</dt>
+          <dd>Docker / Compose, Kubernetes / Helm, CI quality gates (coverage, E2E, load-test baselines), sidecar governance, monitoring and alerting</dd>
+        </dl>
+      </section>
+
+      <section class="r-sec" id="en-exp">
+        <h2 class="r-h2"><b>Experience</b><i></i></h2>
+        <div class="r-org">
+          <h3>Tencent · Tencent Cloud<small>Backend Engineer (campus hire)</small></h3>
+          <span class="r-when">2021.07 – Present</span>
+        </div>
+
+        <div class="r-proj" style="--t:var(--pink2)">
+          <div class="r-proj-top"><h4>SkillHub AI Skills Community × LoopForge Dev Platform</h4><span class="r-when">2026.01 – Present</span></div>
+          <p class="r-ctx">SkillHub (skillhub.cn) is an AI Skills community for users in China: 130k+ skills, tens of millions of downloads a month, thousands of enterprises served. I own core search, skill evaluation, alerting and test environments, and lead LoopForge's open-source operations and SkillHub's official open-sourcing.</p>
+          <div class="r-stack"><span>Go</span><span>MySQL</span><span>Redis</span><span>Vector search</span><span>E2B</span><span>ACP / MCP</span><span>Docker</span><span>K8s</span></div>
+          <ul class="r-pts">
+            <li><b>Skill evaluation</b><span class="r-badge">Patent</span>: Defined the five-dimension TRACE rubric (trustworthy, reliable, adaptable, conformant, effective), with scores fed back into search recall and ranking. Scheduling is decoupled as Discover → task queue → stateless workers; skill packages are unpacked into an in-memory VFS that agents explore read-only, eliminating disk I/O and path traversal; context is loaded once and shared, then 5 ReAct agents score the dimensions in parallel, cutting per-skill evaluation from ~10 minutes to <span class="n">~1 minute</span>.</li>
+            <li><b>Execution sandbox</b>: Designed a two-layer sandbox on E2B: the outer layer isolates tenants, the inner layer gives each test case a short-lived environment, isolating files, network (allowlisted egress only) and dependencies, and credentials never enter sandbox processes. SandboxGateway drives agents via ACP over WebSocket and mounts object storage read-only instead of baking images, cutting sandbox readiness from minutes to <span class="n">seconds</span>.</li>
+            <li><b>Test environments and quality gates</b>: Built one-click full-stack test environments (Docker Compose with dynamic ports plus deterministic <code>init.sql</code> fixtures), shrinking build-to-full-E2E from 20+ minutes to <span class="n">~5 minutes</span>; co-built blocking MR gates (≥80% incremental line coverage, multi-agent specialist review, post-E2E load tests checked against SQL diagnostic baselines) that caught <span class="n">20+</span> performance regressions before merge.</li>
+            <li><b>Alerting and auto-remediation loop</b>: Replaced noisy fixed-threshold alerts with patrol agents that correlate error-log spikes, latency regressions and slow SQL / deadlocks. Persistent regressions open tickets automatically and flow into LoopForge's bug-fix pipeline, which finds the root cause, patches code, adds tests and passes every gate before producing a delivery package for human sign-off. Proactively found and closed <span class="n">30+</span> production issues, with <span class="n">zero incidents</span> across hundreds of team MRs.</li>
+            <li><b>LoopForge open-source operations</b>: Lead open-source operations for <a href="https://github.com/Tencent/LoopForge" target="_blank" rel="noopener">Tencent/LoopForge</a> (<span class="n">6.3k★ / 882 forks</span>), handling about <span class="n">90%</span> of promotion and livestream talks; also a top-3 code contributor, owning Codex / Claude Code adaptation in Docker sandboxes, fastest-mirror image pulls and sync CI, the one-line installer and releases.</li>
+            <li><b>Open source and advocacy</b>: Core author of <a href="https://github.com/Tencent/skillhub" target="_blank" rel="noopener">Tencent/skillhub</a> (Open API docs and samples, official skills, DeepSeek Harness plugin); livestreams and articles on CloudUse, and spoke at a company summit as the graduate representative.</li>
+          </ul>
+        </div>
+
+        <div class="r-proj" style="--t:var(--purple)">
+          <div class="r-proj-top"><h4>Tencent Yuanbao AI Tasks · AI Productivity</h4><span class="r-when">2025.07 – 2026.01</span></div>
+          <div class="r-stack"><span>A2A Multi-Agent</span><span>MCP</span><span>Source-code RAG</span><span>Log service</span></div>
+          <ul class="r-pts">
+            <li><b>Supporting Tencent Yuanbao</b>: Joined on an urgent assignment to build the backend of the "AI Tasks" feature; shipped on schedule and received special recognition from the Yuanbao team.</li>
+            <li><b>Multi-level agent trace diagnosis</b><span class="r-badge">Patent</span>: Call chains in AI applications branch dynamically, so cross-team debugging meant asking layer by layer. Designed a layered A2A architecture: an entry agent classifies intent, a master agent decomposes the task with Planner + ReAct and dispatches RPC sub-agents deployed beside each downstream service to collect trace fragments in parallel; combining MCP tools, the log center, source-code RAG and a domain knowledge base, it rebuilds the call chain and writes a root-cause report.</li>
+            <li><b>MCP platform and AI adoption</b>: Led an all-in-one MCP platform and incubated the open-source <code>mcp-adapter</code> (zero-code HTTP API → MCP tool); brought the Lighthouse AI assistant to DNSPod and, with CodeBuddy, shipped AI-assisted incident troubleshooting, plus onboarding guides and technical articles.</li>
+          </ul>
+        </div>
+
+        <div class="r-proj" style="--t:var(--sky)">
+          <div class="r-proj-top"><h4>Tencent Cloud HTTPDNS / Public DNS · Control Plane and Big Data</h4><span class="r-when">2021.07 – 2025.06</span></div>
+          <p class="r-ctx">Joined as a campus hire and grew into owner of the backend control plane and big-data analytics, supporting log search, billing analytics, attack defense and high availability for trillions of DNS resolutions a day.</p>
+          <div class="r-stack"><span>PHP</span><span>Scala</span><span>Spark</span><span>ClickHouse</span><span>Apache Calcite</span><span>MySQL</span><span>Object storage</span></div>
+          <ul class="r-pts">
+            <li><b>PB-scale DNS log query engine</b><span class="r-badge">3 patents</span>: Designed hot/cold tiering from scratch. Hot domains are aggregated daily into ClickHouse; cold data is sorted by subdomain into 2,000 ordered blocks on object storage with min/max indexes, binary-searched at query time so Spark scans only matching blocks; added 5-minute shard predicate pushdown and DNS-specific UDFs, and small queries run locally through Calcite to skip Spark cold starts. Delivered <span class="n">second-level queries</span> for production workloads and <span class="n">¥1M-scale yearly savings</span> versus plan; nearly 1,000 query jobs served, hundreds of dev hours saved. Later wrapped as an MCP tool for natural-language-to-SparkSQL async analysis.</li>
+            <li><b>Random-subdomain attack defense</b><span class="r-badge">Patent</span>: DGA / Water Torture attacks inflated log storage and regex matching was slow. In a two-stage Spark streaming + batch filtering pipeline, designed a reversed hierarchical compressed trie: reversing domains turns wildcard matching into prefix matching, rule trees are isolated per tenant and distributed via Spark broadcast, and O(n) longest-wildcard matching replaces regex. Long-domain matching time <span class="n">−70%</span>, memory <span class="n">−40%+</span>, cluster network traffic <span class="n">−90%</span>; shipped with alert policies, manual defense and runbooks.</li>
+            <li><b>Billing consistency and cost</b>: Integrated metered packages, postpaid and zero-price billing items, fixing mismatches between billing and analytics data; audited every Spark job and filled monitoring gaps; tuned data-warehouse scripts to save <span class="n">tens of thousands of yuan a month</span> and <span class="n">doubled</span> log retrieval speed.</li>
+            <li><b>Stability</b>: Completed full sidecar migration for CDB and Polaris, cleared all SQL risks and added SQL throttling; designed automatic export of incident-affected users, later adopted by other teams; led a compliance program.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="r-sec" id="en-oss">
+        <h2 class="r-h2"><b>Open Source</b><i></i></h2>
+        <div class="r-proj" style="--t:var(--sun);margin-top:0">
+          <div class="r-proj-top"><h4><a href="https://github.com/cocofhu/grasp" target="_blank" rel="noopener">Grasp</a> — self-hosted cloud infrastructure for coding agents · solo author</h4><span class="r-when">353★ · 34 forks · MIT</span></div>
+          <p class="r-ctx">Run coding agents on your own cloud: every agent gets its own cloud workspace to write code and run tests, and a human can take over at any time. Open-sourced 2026.07; 48 releases in 4 months, 1,300+ personal commits, featured on Trendshift's daily Go chart. <a href="https://www.approving-ai.com/" target="_blank" rel="noopener">approving-ai.com</a></p>
+          <div class="r-stack"><span>Go 1.26</span><span>Vue 3</span><span>E2B / K8s / Docker</span><span>ACP / MCP</span><span>SSH gateway</span><span>VNC</span><span>SQLite / PostgreSQL</span></div>
+          <ul class="r-pts">
+            <li><b>Sandbox control plane</b>: A standalone sandbox-gateway orchestrates E2B (template boot, snapshot pause / resume), Kubernetes (Pod + PVC; volumes archived to S3 and PVCs released on stop), Docker, and public-cloud sandboxes through a compatibility gateway; unified idle reclaim, wake-up restore and capacity limits, with E2B returning guest memory when idle; rolling workspace backups with versioned restore.</li>
+            <li><b>Cloud workspaces and human takeover</b>: Each sandbox ships a cloud desktop (vnc-ws written in Go, with audio and local clipboard paste) and a desktop MCP so agents can drive GUIs directly; a built-in SSH gateway lets developers take over the same code from a local IDE; app previews are exposed via subdomain proxy, and you can mark spots on the running page to send back to the agent; workspace changes are reviewed as syntax-highlighted diffs.</li>
+            <li><b>Multi-agent runtime</b>: An in-sandbox ACP bridge adapts 18 coding tools (Codex, Claude Code, Cursor, CodeBuddy, Kimi Code and more) with uniform mid-run steering, reconnect-and-resume, persistent connections and context handoff; credentials are stored per repository and injected per run, never entering the server's environment; token usage and cost are tracked per model.</li>
+            <li><b>Visual workflows</b>: An FSM canvas orchestrates "clarify → implement → test &amp; review → human gate → PR"; nodes share one sandbox, failures and rollbacks follow explicit edges, and human gates support one-time, login-free review links.</li>
+          </ul>
+        </div>
+        <div class="r-oss">
+          <a href="https://github.com/cocofhu/anime-find" target="_blank" rel="noopener"><b>anime-find<em>174★ · TypeScript</em></b><small>DeepSeek Harness community plugin: multi-source search with in-chat cards, CI and npm publishing</small></a>
+          <a href="https://github.com/cocofhu/mcp-adapter" target="_blank" rel="noopener"><b>mcp-adapter<em>Go</em></b><small>Zero-code gateway that turns HTTP APIs into MCP tools, with its own type system and visual config</small></a>
+          <a href="https://github.com/cocofhu/dsh-aio-agent" target="_blank" rel="noopener"><b>dsh-aio-agent<em>TypeScript</em></b><small>DeepSeek Harness plugin driving 6 coding agents uniformly via JSON Stream / ACP</small></a>
+          <a href="https://github.com/cocofhu/dsh-testsuite" target="_blank" rel="noopener"><b>dsh-testsuite<em>Go</em></b><small>Control plane for online plugin test environments, on both Docker and Kubernetes</small></a>
+        </div>
+      </section>
+
+      <section class="r-sec" id="en-patents">
+        <h2 class="r-h2"><b>Patents</b><i></i></h2>
+        <ol class="r-patents">
+          <li>Layered evaluation of agent skills<span>agents · evals</span></li>
+          <li>Multi-level agent log-trace analysis<span>agents · observability</span></li>
+          <li>MCP-based log query and analysis<span>MCP · big data</span></li>
+          <li>Domain protection and interception<span>DNS · security</span></li>
+          <li>Efficient DNS log query<span>DNS · big data</span></li>
+          <li>Querying cloud logs with SQL<span>SQL · logs</span></li>
+          <li>Data ops tool on the MySQL protocol<span>MySQL · data ops</span></li>
+        </ol>
+      </section>
+
+      <section class="r-sec" id="en-edu">
+        <h2 class="r-h2"><b>Education</b><i></i></h2>
+        <div class="r-edu">
+          <span><b>Hunan Normal University</b> · B.S. in Computer Science and Technology</span>
+          <span class="r-when">2017.09 – 2021.06</span>
+        </div>
+      </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="r-foot">
+    <span>© 2026 cocofhu</span>
+    <a href="../"><span data-l="zh">← 回到主页</span><span data-l="en">← Back home</span></a>
+  </footer>
+  <script>(function(){
+    var d=document.documentElement,T={zh:'胡丰 · 简历 — cocofhu',en:'Feng Hu · Résumé — cocofhu'};
+    function apply(l,t){
+      if(l==='en'||l==='zh'){d.setAttribute('data-lang',l);d.lang=l==='en'?'en':'zh-CN';document.title=T[l]}
+      if(t==='dark'||t==='light')d.setAttribute('data-theme',t);
+    }
+    function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+    apply(d.getAttribute('data-lang'));
+    document.getElementById('rLang').onclick=function(){var l=d.getAttribute('data-lang')==='en'?'zh':'en';save('cocofhu-lang',l);apply(l)};
+    document.getElementById('rTheme').onclick=function(){var t=d.getAttribute('data-theme')==='dark'?'light':'dark';save('cocofhu-theme',t);apply(null,t)};
+    addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.type==='cocofhu-prefs')apply(e.data.lang,e.data.theme)});
+    addEventListener('storage',function(e){if(d.classList.contains('embed'))return;if(e.key==='cocofhu-lang')apply(e.newValue);if(e.key==='cocofhu-theme')apply(null,e.newValue)});
+  })()</script>
+</body>
+</html>
