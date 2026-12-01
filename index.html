@@ -8,10 +8,11 @@
   <meta name="theme-color" content="#f6eee6">
   <link rel="icon" href="assets/favicon.svg?v=4a65f9ce" type="image/svg+xml">
   <link rel="preload" href="assets/fredoka.woff2?v=aba35163" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=9200d7f4">
+  <link rel="stylesheet" href="assets/style.css?v=f368f060">
   <script>(function(d){d.classList.replace('no-js','js');var t=/[?&]theme=(dark|light)\b/.exec(location.search);try{t=t?t[1]:localStorage.getItem('cocofhu-theme')}catch(e){t=t&&t[1]}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})(document.documentElement)</script>
 </head>
 <body>
+  <svg class="defs-only" aria-hidden="true"><filter id="ink" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="1" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="p5-line" x="-10%" y="-10%" width="125%" height="125%"><feMorphology in="SourceAlpha" operator="dilate" radius="4" result="w"/><feMorphology in="SourceAlpha" operator="dilate" radius="8" result="k"/><feOffset in="k" dx="12" dy="12" result="s"/><feFlood flood-color="#e5191c"/><feComposite in2="s" operator="in" result="red"/><feFlood flood-color="#111"/><feComposite in2="k" operator="in" result="black"/><feFlood flood-color="#fff"/><feComposite in2="w" operator="in" result="white"/><feMerge><feMergeNode in="red"/><feMergeNode in="black"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
   <a class="skip" href="#w-about" data-i18n="skip">跳到正文</a>
 
   <!-- ============ menubar ============ -->
@@ -124,7 +125,7 @@
       <header class="tb"><span class="lights"><button type="button" class="l-close" aria-label="关闭"></button><button type="button" class="l-min" aria-label="最小化"></button><button type="button" class="l-max" aria-label="最大化"></button></span><h2 class="tb-title" id="t-cv" data-i18n="tCv">简历.pdf — 预览</h2></header>
       <div class="wb cv">
         <div class="cv-bar"><span data-i18n="cvHint">2 页 · A4</span><a class="btn btn--ink btn--sm" href="resume/" target="_blank" rel="noopener" data-i18n="cvOpen">在新标签打开 ↗</a></div>
-        <div class="cv-frame"><iframe title="简历预览" data-src="resume/?embed=1&amp;v=967debea" loading="lazy"></iframe></div>
+        <div class="cv-frame"><iframe title="简历预览" data-src="resume/?embed=1&amp;v=89331ce7" loading="lazy"></iframe></div>
       </div>
     </section>
 
@@ -144,9 +145,9 @@
             </article>
             <div class="env-front"><span class="env-to" data-i18n="envTo">TO：来访的你</span><span class="env-stamp">TAKE YOUR HEART</span></div>
             <div class="env-flap"></div>
-            <button type="button" class="env-seal" id="envSeal" aria-label="拆开预告信" data-i18n-attr="aria-label:sealAria"><span data-cat="kaito" data-mini></span></button>
+            <button type="button" class="env-seal" id="envSeal" aria-label="拆开预告信" data-i18n-attr="aria-label:sealAria"><svg class="seal-star" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,2.0 56.8,11.6 66.4,4.9 69.5,16.2 80.9,13.2 79.9,24.9 91.6,26.0 86.6,36.7 97.3,41.7 89.0,50.0 97.3,58.3 86.6,63.3 91.6,74.0 79.9,75.1 80.9,86.8 69.5,83.8 66.4,95.1 56.8,88.4 50.0,98.0 43.2,88.4 33.6,95.1 30.5,83.8 19.1,86.8 20.1,75.1 8.4,74.0 13.4,63.3 2.7,58.3 11.0,50.0 2.7,41.7 13.4,36.7 8.4,26.0 20.1,24.9 19.1,13.2 30.5,16.2 33.6,4.9 43.2,11.6"/><circle cx="50" cy="50" r="31"/></svg><span data-cat="kaito" data-mini></span></button>
           </div>
-          <p class="p5-hint" data-i18n="sealHint">点封蜡，拆开预告信</p>
+          <p class="p5-hint" data-i18n="sealHint">你已被怪盗盯上 · 点封蜡拆信</p>
           <button type="button" class="p5-again" id="p5Again" data-i18n="cardAgain">↺ 再拆一次</button>
         </div>
       </div>
@@ -192,6 +193,6 @@
     <a class="dk" href="mailto:cocofhu@outlook.com" style="--c:#6fc9ff"><span class="dk-ico">@</span><span class="dk-tip" data-i18n="iMail">写邮件</span></a>
   </nav>
 
-  <script src="assets/main.js?v=0b01578a"></script>
+  <script src="assets/main.js?v=eb5f387c"></script>
 </body>
 </html>

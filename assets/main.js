@@ -117,7 +117,7 @@
     tCv: 'resume.pdf — Preview', cvHint: '2 pages · A4', cvOpen: 'Open in new tab ↗',
     tCard: 'calling-card.txt', cardKicker: '【CALLING】 【CARD】',
     cardText: "To whoever's reading:<br>the Phantom Cat has gathered 5 years of backend experience and a kit of open-source gear,<br>and is now looking for a new 【hideout】 and like-minded 【allies】.<br>If your team is building truly cool AI, why not form a 【Confidant】 bond?",
-    cardSign: '— Phantom Cat, cocofhu', envTo: 'TO: whoever is reading', sealHint: 'Break the seal to open', sealAria: 'Open the calling card', cardAgain: '↺ Open it again',
+    cardSign: '— Phantom Cat, cocofhu', envTo: 'TO: whoever is reading', sealHint: "You've been marked · break the seal", sealAria: 'Open the calling card', cardAgain: '↺ Open it again',
     st1: 'SkillHub evals<br>5 agents in parallel', st2: "Lead open-source ops<br>for Tencent's LoopForge", st3: 'Grasp, solo author<br>48 releases in 4 months', st4v: '7', st4: 'patents<br>agents · big data · DNS',
     petAria: 'Poke the desktop cat',
     greet: 'Hi there~ try dragging a window',
@@ -150,8 +150,27 @@
   var lang = pickLang();
   function T() { return lang === 'en' ? EN : ZH; }
   var langBtn = document.getElementById('langBtn');
-  function setLang(l) {
+  // lang switch: a slanted mask sweeps the new text in; no DOM or layout changes, elements with their own animation are skipped
+  var wipeEls = [], wipeTimer = 0;
+  function stopWipe() {
+    clearTimeout(wipeTimer);
+    wipeEls.forEach(function (el) { el.classList.remove('i18n-in'); el.style.animationDelay = ''; });
+    wipeEls = [];
+  }
+  function wipeIn(els) {
+    els.forEach(function (el) {
+      if (!el.getClientRects().length || getComputedStyle(el).animationName !== 'none') return;
+      wipeEls.push(el);
+    });
+    wipeEls.forEach(function (el) {
+      el.style.animationDelay = Math.round(Math.random() * 120) + 'ms';
+      el.classList.add('i18n-in');
+    });
+    if (wipeEls.length) wipeTimer = setTimeout(stopWipe, 800);
+  }
+  function setLang(l, fx) {
     lang = l;
+    stopWipe();
     var D = T();
     doc.lang = l === 'en' ? 'en' : 'zh-CN';
     doc.setAttribute('data-lang', l);
@@ -165,12 +184,16 @@
     if (typeof syncFrame === 'function') syncFrame();
     ransom();
     if (seekCap && seekCap.textContent) seekCap.textContent = T().seekCaps[seekPhase];
+    if (fx && !reduce) {
+      wipeIn(Array.prototype.slice.call(i18nEls));
+      langBtn.classList.remove('is-fx'); void langBtn.offsetWidth; langBtn.classList.add('is-fx');
+    }
   }
   setLang(lang);
   langBtn.addEventListener('click', function () {
     var next = lang === 'en' ? 'zh' : 'en';
     try { localStorage.setItem(LS_KEY, next); } catch (e) {}
-    setLang(next);
+    setLang(next, true);
   });
 
   /* ---------- calling card: 【…】 becomes P5 ransom-note letters; the seal opens the envelope ---------- */
@@ -604,7 +627,7 @@
   CMDS.theme = function () { var t = theme() === 'dark' ? 'light' : 'dark'; themeTo(t); return '<span class="ok">✓</span> theme → ' + t; };
   CMDS['theme dark'] = function () { themeTo('dark'); return '<span class="ok">✓</span> theme → dark'; };
   CMDS['theme light'] = function () { themeTo('light'); return '<span class="ok">✓</span> theme → light'; };
-  function langTo(l) { try { localStorage.setItem(LS_KEY, l); } catch (e) {} setLang(l); renderChips(); }
+  function langTo(l) { try { localStorage.setItem(LS_KEY, l); } catch (e) {} setLang(l, true); renderChips(); }
   CMDS.lang = function () { var l = lang === 'en' ? 'zh' : 'en'; langTo(l); return '<span class="ok">✓</span> lang → ' + l; };
   CMDS['lang en'] = function () { langTo('en'); return '<span class="ok">✓</span> lang → en'; };
   CMDS['lang zh'] = function () { langTo('zh'); return '<span class="ok">✓</span> lang → zh'; };
