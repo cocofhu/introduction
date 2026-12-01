@@ -40,6 +40,9 @@
     @keyframes c-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9%)}}
     @keyframes c-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
     @keyframes c-wig{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+    .i18n-in{-webkit-mask:linear-gradient(105deg,#000 44%,transparent 56%) 0 0/250% 100% no-repeat;mask:linear-gradient(105deg,#000 44%,transparent 56%) 0 0/250% 100% no-repeat;animation:i18n-in .5s cubic-bezier(.3,.7,.2,1) both}
+    @keyframes i18n-in{0%{-webkit-mask-position:100% 0;mask-position:100% 0}100%{-webkit-mask-position:0 0;mask-position:0 0}}
+    @media print{.i18n-in{-webkit-mask:none;mask:none;animation:none}}
     @media (prefers-reduced-motion: reduce){*{animation:none !important}}
   </style>
   <style>
@@ -155,7 +158,7 @@
     .r-foot{max-width:960px;margin:0 auto;padding:0 clamp(16px,4vw,32px) 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 13px/1.6 var(--f-en),var(--f-zh);opacity:.6}
     .r-foot a:hover{text-decoration:underline}
 
-    @media (max-width:760px){
+    @media screen and (max-width:760px){
       .r-nav .r-link{display:none}
       .r-head{flex-direction:column;align-items:flex-start}
       .r-contact{text-align:left}
@@ -534,16 +537,31 @@
   </footer>
   <script>(function(){
     var d=document.documentElement,T={zh:'胡丰 · 简历 — cocofhu',en:'Feng Hu · Résumé — cocofhu'};
-    function apply(l,t){
-      if(l==='en'||l==='zh'){d.setAttribute('data-lang',l);d.lang=l==='en'?'en':'zh-CN';document.title=T[l]}
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,wt=0,we=[];
+    function unwipe(){clearTimeout(wt);we.forEach(function(e){e.classList.remove('i18n-in');e.style.animationDelay=''});we=[]}
+    // sweep in the newly shown text, block by block, only what is on screen
+    function wipe(){
+      unwipe();var vh=innerHeight,k=0;
+      [].forEach.call(d.querySelectorAll('[data-l]'),function(el){
+        if(!el.getClientRects().length)return;
+        var doc=el.classList.contains('r-doc');
+        [].forEach.call(doc?el.children:[el],function(c){
+          var r=c.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>vh)return;
+          c.style.animationDelay=(doc?Math.min(k++*50,250):0)+'ms';c.classList.add('i18n-in');we.push(c);
+        });
+      });
+      wt=setTimeout(unwipe,900);
+    }
+    function apply(l,t,fx){
+      if(l==='en'||l==='zh'){var p=d.getAttribute('data-lang');d.setAttribute('data-lang',l);d.lang=l==='en'?'en':'zh-CN';document.title=T[l];if(fx&&!reduce&&p!==l)wipe()}
       if(t==='dark'||t==='light')d.setAttribute('data-theme',t);
     }
     function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
     apply(d.getAttribute('data-lang'));
-    document.getElementById('rLang').onclick=function(){var l=d.getAttribute('data-lang')==='en'?'zh':'en';save('cocofhu-lang',l);apply(l)};
+    document.getElementById('rLang').onclick=function(){var l=d.getAttribute('data-lang')==='en'?'zh':'en';save('cocofhu-lang',l);apply(l,null,true)};
     document.getElementById('rTheme').onclick=function(){var t=d.getAttribute('data-theme')==='dark'?'light':'dark';save('cocofhu-theme',t);apply(null,t)};
-    addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.type==='cocofhu-prefs')apply(e.data.lang,e.data.theme)});
-    addEventListener('storage',function(e){if(d.classList.contains('embed'))return;if(e.key==='cocofhu-lang')apply(e.newValue);if(e.key==='cocofhu-theme')apply(null,e.newValue)});
+    addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.type==='cocofhu-prefs')apply(e.data.lang,e.data.theme,true)});
+    addEventListener('storage',function(e){if(d.classList.contains('embed'))return;if(e.key==='cocofhu-lang')apply(e.newValue,null,true);if(e.key==='cocofhu-theme')apply(null,e.newValue)});
   })()</script>
 </body>
 </html>
