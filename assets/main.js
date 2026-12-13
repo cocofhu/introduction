@@ -92,10 +92,10 @@
     title: 'cocofhu (Feng Hu) — backend engineer · AI agent platforms',
     desc: 'Feng Hu (cocofhu): backend engineer with 5 years at Tencent, building AI agent platforms and cloud infrastructure for coding agents.',
     skip: 'Skip to content', homeAria: 'cocofhu home', menuAria: 'Windows', desktopAria: 'Desktop', dockAria: 'Dock',
-    mAbout: 'About', mWork: 'Work', mNotes: 'Lately', mCv: 'Résumé', online: 'Open to work',
-    seekAria: 'Open to new opportunities', seekPill: 'Open to work', seekRole: 'AI backend · Agent platforms', seekCta: "Let's talk →",
-    seekCaps: { learn: 'Learning · GAMES101, plus agent evals', think: 'Thinking · where to next?', seek: 'Looking · AI backend / agent platform roles' },
-    iCv: 'resume.pdf', iWork: 'Work', iNotes: 'Notes', iTerm: 'Terminal', iCard: 'calling-card.txt', iMail: 'Email',
+    mAbout: 'About', mWork: 'Work', mNotes: 'Lately', mCv: 'Résumé', online: 'Say hello',
+    seekAria: 'Open source activity', seekPill: 'Open source', seekRole: 'Coding Agent · Grasp', seekCta: "Let's chat →",
+    seekCaps: { learn: 'Learning · GAMES101, plus agent evals', think: 'Thinking · how can I reproduce this bug?', seek: 'Reviewing issues on Grasp' },
+    iCv: 'resume.pdf', iWork: 'Work', iNotes: 'Notes', iTerm: 'Terminal', iCard: 'invite.txt', iMail: 'Email',
     kicker: "HELLO · I'M FENG HU",
     headline: 'Making complex systems<br><em>reliable &amp; pleasant</em>',
     intro: "Backend engineer, 5 years at Tencent. INTP. These days I build <b>AI agent platforms</b>: search and evaluation for SkillHub, and I lead open-source operations for Tencent's LoopForge. On the side I write <b>Grasp</b>, self-hosted cloud infrastructure for coding agents.",
@@ -115,21 +115,21 @@
     n4t: 'Anime &amp; games', n4: 'Beat the Xenoblade 2 remaster, waiting for 3. Watching Mushoku Tensei and Though I Am an Inept Villainess.',
     n5t: 'Writing, as a human', n5: 'I blogged back in school. Time to start again.',
     tCv: 'resume.pdf — Preview', cvHint: '2 pages · A4', cvOpen: 'Open in new tab ↗',
-    tCard: 'calling-card.txt', cardKicker: '【CALLING】 【CARD】',
-    cardText: "To whoever's reading:<br>the Phantom Cat has gathered 5 years of backend experience and a kit of open-source gear,<br>and is now looking for a new 【hideout】 and like-minded 【allies】.<br>If your team is building truly cool AI, why not form a 【Confidant】 bond?",
-    cardSign: '— Phantom Cat, cocofhu', envTo: 'TO: whoever is reading', sealHint: "You've been marked · break the seal", sealAria: 'Open the calling card', cardAgain: '↺ Open it again',
+    tCard: 'invite.txt', cardKicker: '【BUG】 【HUNT】',
+    cardText: "Dear visitor,<br>Phantom Cat is hunting 【bugs】 in Grasp tonight.<br>Spotted one? Open an 【issue】 on GitHub with steps to reproduce it.<br>Let’s crack the case together!",
+    cardSign: '— Phantom Cat, cocofhu', envTo: 'TO: whoever is reading', sealHint: "You’re invited · break the seal", sealAria: 'Open the invitation', cardAgain: '↺ Open it again',
     st1: 'SkillHub evals<br>5 agents in parallel', st2: "Lead open-source ops<br>for Tencent's LoopForge", st3: 'Grasp, solo author<br>48 releases in 4 months', st4v: '7', st4: 'patents<br>agents · big data · DNS',
     petAria: 'Poke the desktop cat',
     greet: 'Hi there~ try dragging a window',
     greetM: 'Hi there~ poke me to transform',
-    lines: ["I'm cocofhu's little ghost", 'Heist tonight~', 'Poke me again?', 'Working on Grasp~', 'Drag the sticky notes too', 'Type sudo hire-me in the terminal'],
+    lines: ["I'm cocofhu's little ghost", 'Heist tonight~', 'Poke me again?', 'Working on Grasp~', 'Drag the sticky notes too', 'Type open card in the terminal'],
     tf: { yume: 'Back to me~ working on Grasp!', yozora: 'Transform! Night-sky Cat', sakura: 'Transform! Sakura Cat', soda: 'Transform! Soda Cat', nemu: 'Transform! Sleepy Cat', kaito: 'coco, Phantom Thief!', hanli: "Even if I burn my blood essence, I won't die here!", kurumi: 'All in! All in!' }
   };
   var ZH = {
-    seekCaps: { learn: '学习中 · 啃 GAMES101，顺便研究 Agent 评测', think: '思考中 · 下一站去哪儿？', seek: '看机会中 · AI 应用后端 / Agent 平台方向' },
+    seekCaps: { learn: '学习中 · 啃 GAMES101，顺便研究 Agent 评测', think: '思考中 · 这个 Bug 怎么复现？', seek: '翻一翻 Grasp 的 Issue，找找线索' },
     greet: '你好呀~ 拖动窗口试试',
     greetM: '你好呀~ 戳我变身',
-    lines: ['我是 cocofhu 的小幽灵', '今晚也要出动哦', '再戳一下？', '在做 Grasp 哦', '便利贴也能拖', '去终端里输入 sudo hire-me'],
+    lines: ['我是 cocofhu 的小幽灵', '今晚也要出动哦', '再戳一下？', '在做 Grasp 哦', '便利贴也能拖', '去终端里输入 open card'],
     tf: { yume: '变回来啦~ 在做 Grasp 哦', yozora: '变身！夜空猫', sakura: '变身！樱花猫', soda: '变身！汽水猫', nemu: '变身！困困猫', kaito: 'coco 卡酷一', hanli: '燃烧精血也要活下来，怎能命丧于此！', kurumi: '梭哈 梭哈' }
   };
   var i18nEls = document.querySelectorAll('[data-i18n]');
@@ -218,7 +218,7 @@
     setTimeout(function () { p5.classList.add('is-open'); }, 650);
   });
 
-  /* ---------- open-to-work widget: the cat studies, thinks, then scans job cards ---------- */
+  /* ---------- open source widget: the cat studies, thinks, then reviews issues ---------- */
   var seekEl = document.getElementById('seek');
   var seekCap = document.getElementById('seekCap');
   var seekPhase = 'learn';
@@ -247,7 +247,7 @@
       '<circle cx="78" cy="46" r="29" fill="#fffdf9" ' + K + '/>' +
       '<g class="si si-learn"><path d="M63 38 Q70 34 78 38 Q86 34 93 38 V57 Q86 53 78 57 Q70 53 63 57Z" fill="#c8f3e6" ' + K + ' stroke-width="2.5"/><path d="M78 38 V57" ' + K + ' stroke-width="2.5"/><path d="M67 43 H74 M67 48 H74 M82 43 H89 M82 48 H87" stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></g>' +
       '<g class="si si-think"><g class="seek-rays" stroke="#ffc94d" stroke-width="2.5" stroke-linecap="round"><path d="M78 23 V27 M62 31 L65 34 M94 31 L91 34 M57 45 H61 M95 45 H99"/></g><circle cx="78" cy="43" r="10" fill="#ffe27a" ' + K + ' stroke-width="2.5"/><rect x="73" y="52" width="10" height="7" rx="2" fill="#d8cfe6" ' + K + ' stroke-width="2.5"/></g>' +
-      '<g class="si si-seek"><path d="M71 40 V37 Q71 35 73 35 H83 Q85 35 85 37 V40" fill="none" ' + K + ' stroke-width="2.5"/><rect x="63" y="40" width="30" height="20" rx="4" fill="#ffb8c9" ' + K + ' stroke-width="2.5"/><path d="M63 48 H93" ' + K + ' stroke-width="2"/><rect x="75" y="45.5" width="6" height="5" rx="1.5" fill="#fffdf9" ' + K + ' stroke-width="1.8"/></g>' +
+      '<g class="si si-seek"><rect x="61" y="35" width="34" height="25" rx="5" fill="#ffb8c9" ' + K + ' stroke-width="2.5"/><path d="m72 43-5 4.5 5 4.5m12-9 5 4.5-5 4.5m-4-11-4 13" fill="none" ' + K + ' stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>' +
       '</g>' +
       // books + mug
       '<rect x="26" y="161" width="78" height="15" rx="3" fill="#ffd6e2" ' + K + '/><rect x="34" y="147" width="66" height="14" rx="3" fill="#c8f3e6" ' + K + '/><rect x="28" y="134" width="70" height="13" rx="3" fill="#e9e3ff" ' + K + '/>' +
@@ -576,11 +576,11 @@
           var run = h[0] === 'grasp solo "…"' ? t2('grasp solo "make the cat dance"', 'grasp solo "让猫跳支舞"') : h[0];
           return '  ' + tk(run, h[0]) + '                '.slice(h[0].length) + t2(h[1], h[2]);
         }).join('\n') +
-        '\n<span class="dim">' + t2('psst… try ', '悄悄说：试试 ') + '</span>' + tk('sudo hire-me');
+        '\n<span class="dim">' + t2('psst… try ', '悄悄说：试试 ') + '</span>' + tk('open card');
     },
     whoami: function () {
-      return t2('Feng Hu (cocofhu) · backend engineer, 5 years at Tencent\nBuilding AI agent platforms: SkillHub, LoopForge, Grasp\nINTP · <span class="ok">open to work</span> → ' + tk('sudo hire-me'),
-        '胡丰（cocofhu）· 腾讯 5 年后端研发\n在做 AI Agent 平台：SkillHub、LoopForge、Grasp\nINTP · <span class="ok">正在看机会</span> → ' + tk('sudo hire-me'));
+      return t2('Feng Hu (cocofhu) · backend engineer, 5 years at Tencent\nBuilding AI agent platforms: SkillHub, LoopForge, Grasp\nINTP · <span class="ok">Say hello</span> → ' + tk('contact'),
+        '胡丰（cocofhu）· 腾讯 5 年后端研发\n在做 AI Agent 平台：SkillHub、LoopForge、Grasp\nINTP · <span class="ok">欢迎交流</span> → ' + tk('contact'));
     },
     projects: function () {
       openWin('w-work');
@@ -596,25 +596,19 @@
     contact: function () { return 'email   <a href="mailto:cocofhu@outlook.com">cocofhu@outlook.com</a>\ngithub  <a href="https://github.com/cocofhu" target="_blank" rel="noopener">github.com/cocofhu</a>'; },
     cat: function () { transform(); return '<span class="dim">' + t2('(the cat transformed)', '（桌宠变身了）') + '</span>'; },
     ls: function () {
-      return [tk('open about', 'about.md'), tk('open work', t2('work/', '作品/')), tk('open notes', t2('notes.md', '备忘录.md')), tk('open resume', t2('resume.pdf', '简历.pdf')), tk('open card', t2('calling-card.txt', '预告信.txt'))].join('  ');
+      return [tk('open about', 'about.md'), tk('open work', t2('work/', '作品/')), tk('open notes', t2('notes.md', '备忘录.md')), tk('open resume', t2('resume.pdf', '简历.pdf')), tk('open card', t2('invite.txt', '邀请函.txt'))].join('  ');
     },
     pwd: function () { return '/home/cocofhu'; },
     date: function () { return new Date().toString(); },
     history: function () { return hist.map(function (h, i) { return '  ' + (i + 1) + '  ' + tk(h); }).join('\n') || t2('(empty)', '（空）'); },
     clear: function () { termOut.innerHTML = ''; return null; },
     exit: function () { closeWin(document.getElementById('w-term'), 'is-closed'); return null; },
-    'sudo hire-me': function () {
-      openWin('w-cv');
-      return t2('[sudo] checking permissions… <span class="ok">granted</span>\n<span class="ok">✓</span> opened resume.pdf\n<span class="ok">✓</span> mail me at <a href="mailto:cocofhu@outlook.com">cocofhu@outlook.com</a>\nLooking forward to talking with you!',
-        '[sudo] 正在确认权限… <span class="ok">已授权</span>\n<span class="ok">✓</span> 已打开 简历.pdf\n<span class="ok">✓</span> 邮件请发 <a href="mailto:cocofhu@outlook.com">cocofhu@outlook.com</a>\n期待和你聊聊！');
-    },
     a: function () { return pick('A'); },
     b: function () { return pick('B'); }
   };
-  CMDS.work = CMDS.projects; CMDS.cv = CMDS.resume; CMDS.mail = CMDS.contact; CMDS['?'] = CMDS.help; CMDS.hire = CMDS['sudo hire-me'];
-  CMDS.sudo = function () { return t2('usage: ', '用法：') + tk('sudo hire-me'); };
+  CMDS.work = CMDS.projects; CMDS.cv = CMDS.resume; CMDS.mail = CMDS.contact; CMDS['?'] = CMDS.help;
   CMDS.card = function () { return CMDS['open card'](); };
-  var ALIAS = { '帮助': 'help', '我是谁': 'whoami', '作品': 'projects', '项目': 'projects', '技能': 'skills', '最近': 'now', '简历': 'resume', '联系': 'contact', '邮件': 'contact', '清屏': 'clear', '主题': 'theme', '深色': 'theme dark', '浅色': 'theme light', '语言': 'lang', '猫': 'cat', '预告信': 'open card', '招聘': 'sudo hire-me', '1': 'a', '2': 'b' };
+  var ALIAS = { '帮助': 'help', '我是谁': 'whoami', '作品': 'projects', '项目': 'projects', '技能': 'skills', '最近': 'now', '简历': 'resume', '联系': 'contact', '邮件': 'contact', '清屏': 'clear', '主题': 'theme', '深色': 'theme dark', '浅色': 'theme light', '语言': 'lang', '猫': 'cat', '邀请函': 'open card', '开源邀请函': 'open card', '1': 'a', '2': 'b' };
   var WINS = { about: 'w-about', work: 'w-work', notes: 'w-notes', resume: 'w-cv', cv: 'w-cv', card: 'w-card', term: 'w-term' };
   Object.keys(WINS).forEach(function (k) {
     CMDS['open ' + k] = function () { openWin(WINS[k]); return '<span class="ok">✓</span> ' + t2('opened ', '已打开 ') + k; };
@@ -669,7 +663,7 @@
       m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
     return m[a.length][b.length];
   }
-  var NAMES = ['help', 'whoami', 'projects', 'skills', 'now', 'resume', 'contact', 'theme', 'lang', 'open', 'grasp', 'cat', 'clear', 'ls', 'history', 'sudo hire-me', 'exit'];
+  var NAMES = ['help', 'whoami', 'projects', 'skills', 'now', 'resume', 'contact', 'theme', 'lang', 'open', 'grasp', 'cat', 'clear', 'ls', 'history', 'open card', 'exit'];
   var hist = [], hi = 0, busy = false;
   function run(raw) {
     var cmd = raw.trim().replace(/\s+/g, ' ');
@@ -703,7 +697,7 @@
   chips.className = 'term-chips';
   termBox.appendChild(chips);
   function renderChips() {
-    chips.innerHTML = ['help', 'whoami', 'projects', 'resume', 'theme', 'sudo hire-me'].map(function (c) { return '<button type="button" data-run="' + c + '">' + c + '</button>'; }).join('');
+    chips.innerHTML = ['help', 'whoami', 'projects', 'resume', 'theme', 'contact'].map(function (c) { return '<button type="button" data-run="' + c + '">' + c + '</button>'; }).join('');
   }
   renderChips();
   chips.addEventListener('click', function (e) {
@@ -764,7 +758,7 @@
     }
   }
   setTimeout(function () { boot(0); }, reduce ? 0 : 700);
-  /* ---------- open-to-work widget boot ---------- */
+  /* ---------- open source widget boot ---------- */
   setSeek(reduce ? 'seek' : 'learn');
   if (!reduce) setTimeout(loopSeek, SEEK_MS.learn);
   placeSeek();

@@ -290,7 +290,7 @@ html[data-lang="en"] .p5-text{font:700 2.55cqw/1.65 var(--f-en);letter-spacing:.
   100%{transform:translateY(0) rotate(-1.5deg) scale(1);z-index:6}}
 @keyframes env-drop{to{translate:0 46cqw;opacity:0}}
 
-/* open-to-work widget */
+/* open source widget */
 .seek{position:absolute;z-index:3;display:flex;flex-direction:column;gap:6px;padding:4px 6px}
 .seek.off{display:none}
 .seek-roomy .stickies{display:none}
