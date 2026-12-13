@@ -89,14 +89,14 @@
 
   /* ---------- i18n ---------- */
   var EN = {
-    title: 'cocofhu (Feng Hu) — backend engineer · AI agent platforms',
-    desc: 'Feng Hu (cocofhu): backend engineer with 5 years at Tencent, building AI agent platforms and cloud infrastructure for coding agents.',
+    title: 'cocofhu — backend engineer · AI agent platforms',
+    desc: 'cocofhu: backend engineer with 5 years at Tencent, building AI agent platforms and cloud infrastructure for coding agents.',
     skip: 'Skip to content', homeAria: 'cocofhu home', menuAria: 'Windows', desktopAria: 'Desktop', dockAria: 'Dock',
     mAbout: 'About', mWork: 'Work', mNotes: 'Lately', mCv: 'Résumé', online: 'Say hello',
     seekAria: 'Open source activity', seekPill: 'Open source', seekRole: 'Coding Agent · Grasp', seekCta: "Let's chat →",
     seekCaps: { learn: 'Learning · GAMES101, plus agent evals', think: 'Thinking · how can I reproduce this bug?', seek: 'Reviewing issues on Grasp' },
     iCv: 'resume.pdf', iWork: 'Work', iNotes: 'Notes', iTerm: 'Terminal', iCard: 'invite.txt', iMail: 'Email',
-    kicker: "HELLO · I'M FENG HU",
+    kicker: "HELLO · I'M cocofhu",
     headline: 'Making complex systems<br><em>reliable &amp; pleasant</em>',
     intro: "Backend engineer, 5 years at Tencent. INTP. These days I build <b>AI agent platforms</b>: search and evaluation for SkillHub, and I lead open-source operations for Tencent's LoopForge. On the side I write <b>Grasp</b>, self-hosted cloud infrastructure for coding agents.",
     ctaCv: 'Open résumé →', ctaMail: '✉ Email me',
@@ -117,7 +117,7 @@
     tCv: 'resume.pdf — Preview', cvHint: '2 pages · A4', cvOpen: 'Open in new tab ↗',
     tCard: 'invite.txt', cardKicker: '【FOR】 【YOU】',
     cardText: "To you, reading this:<br>cocofhu has locked onto your 【attention】.<br>Want to talk AI, code together, recommend an anime,<br>or just meet a 【kindred】 spirit?<br>Don’t run. Send me an <a href='mailto:cocofhu@outlook.com'>【email】</a> and take the lead.",
-    cardSign: '— cocofhu', envTo: 'TO: you, reading this', sealHint: "You’re invited · break the seal", sealAria: 'Open the invitation', cardAgain: '↺ Open it again',
+    cardSign: '— cocofhu', envTo: 'TO: you, reading this', sealHint: "Click to open the calling card", sealAria: 'Open the calling card', cardAgain: '↺ Open it again',
     st1: 'SkillHub evals<br>5 agents in parallel', st2: "Lead open-source ops<br>for Tencent's LoopForge", st3: 'Grasp, solo author<br>48 releases in 4 months', st4v: '7', st4: 'patents<br>agents · big data · DNS',
     petAria: 'Poke the desktop cat',
     greet: 'Hi there~ try dragging a window',
@@ -212,7 +212,7 @@
   ransom();
   var p5 = document.getElementById('p5');
   function sealCard() { p5.classList.remove('is-open'); }
-  document.getElementById('envSeal').addEventListener('click', function () { p5.classList.add('is-open'); });
+  p5.addEventListener('click', function (event) { if (event.target.closest('.env-seal, .p5-hint')) p5.classList.add('is-open'); });
   document.getElementById('p5Again').addEventListener('click', function () {
     sealCard();
     setTimeout(function () { p5.classList.add('is-open'); }, 650);
@@ -579,8 +579,8 @@
         '\n<span class="dim">' + t2('psst… try ', '悄悄说：试试 ') + '</span>' + tk('open card');
     },
     whoami: function () {
-      return t2('Feng Hu (cocofhu) · backend engineer, 5 years at Tencent\nBuilding AI agent platforms: SkillHub, LoopForge, Grasp\nINTP · <span class="ok">Say hello</span> → ' + tk('contact'),
-        '胡丰（cocofhu）· 腾讯 5 年后端研发\n在做 AI Agent 平台：SkillHub、LoopForge、Grasp\nINTP · <span class="ok">欢迎交流</span> → ' + tk('contact'));
+      return t2('cocofhu · backend engineer, 5 years at Tencent\nBuilding AI agent platforms: SkillHub, LoopForge, Grasp\nINTP · <span class="ok">Say hello</span> → ' + tk('contact'),
+        'cocofhu · 腾讯 5 年后端研发\n在做 AI Agent 平台：SkillHub、LoopForge、Grasp\nINTP · <span class="ok">欢迎交流</span> → ' + tk('contact'));
     },
     projects: function () {
       openWin('w-work');
