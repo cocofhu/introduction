@@ -125,7 +125,7 @@ html[data-theme="dark"] .mb-theme .i-sun{display:block}
 .genie-ph{width:100%;height:100%;background:var(--paper)}
 .dk.bounce{animation:dk-bounce .7s var(--ease)}
 @keyframes dk-bounce{0%,100%{transform:none}30%{transform:translateY(-18px)}55%{transform:none}75%{transform:translateY(-6px)}}
-.win.is-max{left:12px !important;top:calc(var(--mb) + 12px) !important;width:calc(100% - 24px) !important;margin:0 !important;max-height:none;height:calc(100% - var(--mb) - 100px) !important}
+.win.is-max:where(:not(.is-zooming)){left:12px !important;top:calc(var(--mb) + 12px) !important;width:calc(100% - 24px) !important;margin:0 !important;max-height:none;height:calc(100% - var(--mb) - 100px) !important}
 .win.dragging{transition:none;user-select:none}
 .win:not(.is-max){resize:both;min-width:300px;min-height:180px}
 .win.resizing iframe{pointer-events:none}
@@ -472,7 +472,7 @@ html[data-theme="dark"] .sticky{filter:brightness(.92)}
   .card{container-type:normal;display:block}
   .p5{width:100%}
   .seek{position:relative;order:1;height:290px;padding:4px 2px}
-  .seek-foot{flex-wrap:wrap}
+  .seek-foot{min-height:3em;gap:8px}
   .stickies{position:relative;left:auto;bottom:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 4px}
   .sticky{width:auto;cursor:default}
   .pet{position:fixed;right:10px;bottom:84px;width:76px;height:76px}

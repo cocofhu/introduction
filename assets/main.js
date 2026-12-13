@@ -94,7 +94,13 @@
     skip: 'Skip to content', homeAria: 'cocofhu home', menuAria: 'Windows', desktopAria: 'Desktop', dockAria: 'Dock',
     mAbout: 'About', mWork: 'Work', mNotes: 'Lately', mCv: 'Résumé', online: 'Say hello',
     seekAria: 'Open source activity', seekPill: 'Open source', seekRole: 'Coding Agent · Grasp', seekCta: "Let's chat →",
-    seekCaps: { learn: 'Learning · GAMES101, plus agent evals', think: 'Thinking · how can I reproduce this bug?', seek: 'Reviewing issues on Grasp' },
+    seekCaps: [
+      'Studying · Learning graphics so AI can make 3D models for me',
+      'Debugging · It works locally. Now to convince the sandbox.',
+      'Deciding · Fix this bug first or catch up on anime?',
+      'Slacking off · Reading logs, thinking about Xenoblade Chronicles 3',
+      'Watching · Any fun issues coming my way today?'
+    ],
     iCv: 'resume.pdf', iWork: 'Work', iNotes: 'Notes', iTerm: 'Terminal', iCard: 'invite.txt', iMail: 'Email',
     kicker: "HELLO · I'M cocofhu",
     headline: 'Making complex systems<br><em>reliable &amp; pleasant</em>',
@@ -126,7 +132,13 @@
     tf: { yume: 'Back to me~ working on Grasp!', yozora: 'Transform! Night-sky Cat', sakura: 'Transform! Sakura Cat', soda: 'Transform! Soda Cat', nemu: 'Transform! Sleepy Cat', kaito: 'coco, Phantom Thief!', hanli: "Even if I burn my blood essence, I won't die here!", kurumi: 'All in! All in!' }
   };
   var ZH = {
-    seekCaps: { learn: '学习中 · 啃 GAMES101，顺便研究 Agent 评测', think: '思考中 · 这个 Bug 怎么复现？', seek: '翻一翻 Grasp 的 Issue，找找线索' },
+    seekCaps: [
+      '进修中 · 学点图形学，以后让 AI 替我捏 3D 模型',
+      '调试中 · 本地明明是好的，正在和沙箱讲道理',
+      '抉择中 · 先修完这个 Bug，还是先把新番追完',
+      '摸鱼中 · 假装在看日志，其实在想异度之刃 3',
+      '观测中 · 看看今天有没有好玩的 Issue 掉进来'
+    ],
     greet: '你好呀~ 拖动窗口试试',
     greetM: '你好呀~ 戳我变身',
     lines: ['我是 cocofhu 的小幽灵', '今晚也要出动哦', '再戳一下？', '在做 Grasp 哦', '便利贴也能拖', '去终端里输入 open card'],
@@ -221,7 +233,7 @@
   /* ---------- open source widget: the cat studies, thinks, then reviews issues ---------- */
   var seekEl = document.getElementById('seek');
   var seekCap = document.getElementById('seekCap');
-  var seekPhase = 'learn';
+  var seekPhase = 0;
   (function buildSeek() {
     var K = 'stroke="' + INK + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
     var code = '';
@@ -279,18 +291,19 @@
       star(208, 76, '#ffd36e', 'k1') + star(342, 86, '#9fe3ff', 'k2') +
       '</svg>');
   })();
-  var SEEK_ORDER = ['learn', 'think', 'seek'], SEEK_MS = { learn: 3800, think: 3000, seek: 4400 };
-  function setSeek(ph) {
-    seekPhase = ph;
+  var SEEK_SCENES = ['learn', 'seek', 'think', 'learn', 'seek'];
+  var SEEK_MS = 5000;
+  function setSeek(index) {
+    seekPhase = index;
     if (!seekEl) return;
-    seekEl.setAttribute('data-p', ph);
+    seekEl.setAttribute('data-p', SEEK_SCENES[index]);
     seekCap.classList.remove('in'); void seekCap.offsetWidth;
-    seekCap.textContent = T().seekCaps[ph];
+    seekCap.textContent = T().seekCaps[index];
     seekCap.classList.add('in');
   }
   function loopSeek() {
-    setSeek(SEEK_ORDER[(SEEK_ORDER.indexOf(seekPhase) + 1) % 3]);
-    setTimeout(loopSeek, SEEK_MS[seekPhase]);
+    setSeek((seekPhase + 1) % SEEK_SCENES.length);
+    setTimeout(loopSeek, SEEK_MS);
   }
   function placeSeek() {
     if (!seekEl) return;
@@ -442,9 +455,40 @@
     if (mobile.matches && getComputedStyle(w).position !== 'fixed') w.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     if (id === 'w-term' && !mobile.matches) setTimeout(function () { termIn.focus({ preventScroll: true }); }, 60);
   }
-  function closeWin(w, cls) { w.classList.add(cls); w.classList.remove('is-top'); syncDock(); }
+  var zooms = new WeakMap();
+  function stopZoom(win) {
+    var animation = zooms.get(win);
+    if (!animation) return;
+    zooms.delete(win);
+    animation.cancel();
+    win.classList.remove('is-zooming');
+  }
+  function windowFrame(win) {
+    return {
+      left: win.offsetLeft + 'px', top: win.offsetTop + 'px',
+      width: win.offsetWidth + 'px', height: win.offsetHeight + 'px',
+      margin: '0px', maxHeight: 'none'
+    };
+  }
+  function toggleMax(win) {
+    var start = windowFrame(win);
+    stopZoom(win);
+    win.classList.toggle('is-max');
+    if (reduce || mobile.matches || !win.animate) return;
+    var end = windowFrame(win);
+    win.classList.add('is-zooming');
+    var animation = win.animate([start, end], {
+      duration: 420, easing: 'cubic-bezier(.22, .8, .25, 1)', fill: 'both'
+    });
+    zooms.set(win, animation);
+    animation.onfinish = function () {
+      if (zooms.get(win) === animation) stopZoom(win);
+    };
+  }
+  function closeWin(w, cls) { stopZoom(w); w.classList.add(cls); w.classList.remove('is-top'); syncDock(); }
   function minWin(w) {
     if (genieBusy) return;
+    stopZoom(w);
     genie(w, true, function () { closeWin(w, 'is-min'); });
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function (b) {
@@ -463,17 +507,19 @@
       focusWin(w);
       var r = w.getBoundingClientRect();
       if (!mobile.matches && e.clientX > r.right - 18 && e.clientY > r.bottom - 18) {
+        stopZoom(w);
         w.classList.add('resizing');
         document.addEventListener('pointerup', function () { w.classList.remove('resizing'); }, { once: true });
       }
     });
     w.querySelector('.l-close').addEventListener('click', function (e) { e.stopPropagation(); closeWin(w, 'is-closed'); });
     w.querySelector('.l-min').addEventListener('click', function (e) { e.stopPropagation(); minWin(w); });
-    w.querySelector('.l-max').addEventListener('click', function (e) { e.stopPropagation(); w.classList.toggle('is-max'); });
+    w.querySelector('.l-max').addEventListener('click', function (e) { e.stopPropagation(); toggleMax(w); });
     var tb = w.querySelector('.tb');
-    tb.addEventListener('dblclick', function (e) { if (!e.target.closest('.lights')) w.classList.toggle('is-max'); });
+    tb.addEventListener('dblclick', function (e) { if (!e.target.closest('.lights')) toggleMax(w); });
     tb.addEventListener('pointerdown', function (e) {
       if (mobile.matches || e.button !== 0 || e.target.closest('.lights') || w.classList.contains('is-max')) return;
+      stopZoom(w);
       var sx = e.clientX - w.offsetLeft, sy = e.clientY - w.offsetTop;
       w.classList.add('dragging');
       tb.setPointerCapture(e.pointerId);
@@ -490,7 +536,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     var top = wins.filter(isOpen).sort(function (a, b) { return (+b.style.zIndex || 0) - (+a.style.zIndex || 0); })[0];
-    if (top && top.classList.contains('is-max')) top.classList.remove('is-max');
+    if (top && top.classList.contains('is-max')) toggleMax(top);
     else if (top && (top.id === 'w-cv' || top.id === 'w-card')) closeWin(top, 'is-closed');
   });
   focusWin(document.getElementById('w-about'));
@@ -759,8 +805,8 @@
   }
   setTimeout(function () { boot(0); }, reduce ? 0 : 700);
   /* ---------- open source widget boot ---------- */
-  setSeek(reduce ? 'seek' : 'learn');
-  if (!reduce) setTimeout(loopSeek, SEEK_MS.learn);
+  setSeek(reduce ? SEEK_SCENES.length - 1 : 0);
+  if (!reduce) setTimeout(loopSeek, SEEK_MS);
   placeSeek();
   window.addEventListener('resize', placeSeek);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeSeek);
